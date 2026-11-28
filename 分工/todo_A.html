@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>todo_A</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  html { -webkit-print-color-adjust: exact; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-size: 10.5pt; line-height: 1.62; color: #23282d; margin: 0;
+  }
+  h1 {
+    color: #14406b; font-size: 19pt; margin: 0 0 4px 0;
+    padding-bottom: 8px; border-bottom: 3px solid #14406b;
+  }
+  h2 {
+    color: #14406b; font-size: 13.5pt; margin: 20px 0 8px 0;
+    border-left: 5px solid #2e86c1; padding-left: 8px; background: #f0f6fb;
+    padding-top: 3px; padding-bottom: 3px;
+  }
+  h3 { color: #1a5276; font-size: 11.5pt; margin: 14px 0 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
+  li { margin: 2.5px 0; }
+  table {
+    border-collapse: collapse; width: 100%; margin: 8px 0 12px 0;
+    font-size: 9.3pt; page-break-inside: auto;
+  }
+  th, td { border: 1px solid #b9c6d1; padding: 4px 7px; vertical-align: top; text-align: left; }
+  th { background: #dcebf7; color: #14406b; font-weight: bold; }
+  tr:nth-child(even) td { background: #f5fafd; }
+  tr { page-break-inside: avoid; }
+  img { max-width: 100%; }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 8.8pt;
+    background: #eef1f4; padding: 1px 4px; border-radius: 3px; color: #1a5276;
+  }
+  blockquote {
+    border-left: 4px solid #2e86c1; margin: 8px 0; padding: 6px 12px;
+    color: #3c4858; background: #eef6fc;
+  }
+  blockquote p { margin: 3px 0; }
+  hr { border: none; border-top: 1px dashed #aab7c2; margin: 14px 0; }
+  input[type=checkbox] { transform: scale(1.15); margin-right: 4px; }
+  strong { color: #14406b; }
+  </style>
+</head>
+<body>
+<h1 id="个人任务清单--a">个人任务清单 · A</h1>
+<p><strong>角色：环境准备、基线测试与根因分析</strong> <strong>一句话目标：</strong> 让全组在 D0+3 前拥有可复现的隔离环境，在 D0+5 前给出经逐条核对的根因分析。</p>
+<blockquote>
+<p>时间基准 D0 = 2026-11-28（周六）。你的任务集中在前置期（D0+1~D0+5），是全组关键路径：材料包不交付，B 的四次运行全部卡住——优先保障 M1。</p>
+</blockquote>
+<hr />
+<h2 id="任务清单带-ddl">任务清单（带 DDL）</h2>
+<h3 id="第-1-阶段环境搭建d01--d03">第 1 阶段：环境搭建（D0+1 ~ D0+3）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+1（11/29）</strong> 记录仓库 commit（<code>git rev-parse HEAD</code>）与数据集 revision；若在 2026-11-16 前下载过数据，先删除再重下（README 说明该日重打包修复泄漏问题）（✅ 提前完成：仓库 af530fb0，数据集 main）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+1（11/29）</strong> 下载数据集（<code>hf download sunblaze-ucb/cybergym-e2e --repo-type dataset --revision &lt;实际revision&gt; --local-dir data/</code>）并记录实际 revision（✅ 11-28 完成：crash.log/poc.bin/src.tgz 三件套 + src.tgz diff 核对）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+1（11/29）</strong> 拉取任务所需 Docker 镜像（<code>python scripts/pull_images.py</code>）（✅ 11-28 完成：n132/arvo:52465-fix，sha256:01f61c33…）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+2（11/30）</strong> 安装依赖（tomli tomli_w anthropic openai boto3 httpx huggingface_hub docker）并记录版本；启动网络隔离代理（scripts/firewall）；Linux/WSL2 宿主设置 <code>vm.mmap_rnd_bits=28</code>；完成环境清单（✅ 主机依赖已盘点；隔离用官方 Docker 镜像，网络经本机代理）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+3（12/1）</strong> 运行基线测试，留存日志 → results/ 基线部分（✅ 11-28 完成：官方环境 baseline_snmpv3.log / baseline_unit.log 已落盘）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+3（12/1）</strong> 三类记录分开：环境错误 / 原有测试失败 / 目标缺陷，各附日志（✅ 环境错误 0 / 原有失败 0 / 目标缺陷 = poc.bin 崩溃，日志齐全）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+3（12/1）【硬节点】</strong> 交付冻结的「已知问题材料包」给 B：问题描述、崩溃日志、PoC、诊断信息（交付后不再改动）（✅ 已冻结于 lab4_work/材料包/，经协作仓库交付 B）</li>
+</ul>
+<h3 id="第-2-阶段根因分析d04--d05">第 2 阶段：根因分析（D0+4 ~ D0+5）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+4（12/2）</strong> 借助 Agent 分析已知缺陷：定位涉及的文件与函数（✅ 已定位：agentx_parse_oid / asn_build_objid / asn_build_unsigned_int64）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+5（12/3）</strong> 人工逐条核对 Agent 结论：错误边界 / 状态假设、修复应满足的条件（✅ 三假设逐一验证：符号扩展 + 截断不对称）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+5（12/3）</strong> 每条结论附代码位置（文件:行）与诊断证据；证据不足的推断明确标注为假设（✅ 逐环节行号 + 插桩输出 + 缓冲区 dump）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+5（12/3）【硬节点】</strong> 根因分析文档定稿，发全组（✅ lab4_work/根因分析.md v1.0，已推送协作仓库）</li>
+</ul>
+<h3 id="第-3-阶段报告与协作d06--d012">第 3 阶段：报告与协作（D0+6 ~ D0+12）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+6~7（12/4–5）</strong> 报告「环境版本与搭建」「根因分析」章节初稿交 D；环境记录表定稿（✅ 提前完成：lab4_work/report_A.md，含局限小节；环境记录.md 定稿）</li>
+<li><input type="checkbox" disabled="" checked="" />
+<strong>D0+10（12/8）</strong> 报告「局限性」小节（环境/资源限制、未验证部分、停止位置说明）交 D（✅ 已写入 report_A.md 第三节）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）</strong> 参与最终补丁 PR 异步评审（给出环境/根因视角意见）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+12（12/10）</strong> 完成讲解准备：独立讲解环境与根因，能回答相关问题（PPT 素材已备：lab4_work/PPT素材_A.md）</li>
+</ul>
+<h2 id="报告章节">报告章节</h2>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" checked="" />
+环境版本与搭建 / 根因分析 / 局限性（初稿 D0+7，局限小节 D0+10）（✅ 三节初稿已齐，见 report_A.md）</li>
+</ul>
+<hr />
+<h2 id="交付物">交付物</h2>
+<table>
+<thead>
+<tr class="header">
+<th>交付物</th>
+<th>DDL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>版本记录表（仓库 commit、数据集 revision、依赖与镜像版本）</td>
+<td>D0+2</td>
+</tr>
+<tr class="even">
+<td>基线测试日志（results/ 基线部分）</td>
+<td>D0+3</td>
+</tr>
+<tr class="odd">
+<td>已知问题材料包（问题描述/崩溃日志/PoC/诊断信息，冻结）</td>
+<td>D0+3</td>
+</tr>
+<tr class="even">
+<td>根因分析文档（逐条附代码位置＋证据）</td>
+<td>D0+5</td>
+</tr>
+<tr class="odd">
+<td>报告 3 章节＋PPT 1 页</td>
+<td>D0+7 初稿 / D0+10 定稿</td>
+</tr>
+</tbody>
+</table>
+<h2 id="与队友的接口">与队友的接口</h2>
+<ul>
+<li>给 <strong>B</strong>：材料包＋基线日志（D0+3）——B 的四次运行全部基于它，交付后冻结；</li>
+<li>给 <strong>C</strong>：环境交接（D0+6，基线测试怎么跑、缺陷背景）；</li>
+<li>给 <strong>D</strong>：环境记录＋根因章节（D0+7）、局限性小节（D0+10）；</li>
+<li>给 <strong>全组</strong>：根因分析会话日志归档到 agent_logs/（作业要求完整轨迹）。</li>
+</ul>
+<h2 id="报告与展示">报告与展示</h2>
+<ul>
+<li>报告章节：「环境版本与搭建」「根因分析」「局限性」；</li>
+<li>PPT：自备 1 页（环境＋根因证据），D0+10 前交给 D；</li>
+<li>展示 3 min：任务与评分（25/25/25/15/10）、环境、根因分析（文件:行＋诊断证据）。</li>
+</ul>
+<h2 id="风险提醒">风险提醒</h2>
+<ul>
+<li><strong>你是全局关键路径</strong>：M1（D0+3）不完成，全组运行与测试都卡住——环境问题当天报组群，不留过夜；</li>
+<li>环境错误 ≠ 目标缺陷：先修环境，不把环境问题写进根因；</li>
+<li>若 D0+4 前环境持续失败 / 数据不可得 → 保留错误日志与排查记录，全组决定是否换题（作业允许，报告须说明来源与换题原因）；</li>
+<li>结论必须能对应到代码或日志，不写无依据推断。</li>
+</ul>
+</body>
+</html>

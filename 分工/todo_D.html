@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>todo_D</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  html { -webkit-print-color-adjust: exact; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-size: 10.5pt; line-height: 1.62; color: #23282d; margin: 0;
+  }
+  h1 {
+    color: #14406b; font-size: 19pt; margin: 0 0 4px 0;
+    padding-bottom: 8px; border-bottom: 3px solid #14406b;
+  }
+  h2 {
+    color: #14406b; font-size: 13.5pt; margin: 20px 0 8px 0;
+    border-left: 5px solid #2e86c1; padding-left: 8px; background: #f0f6fb;
+    padding-top: 3px; padding-bottom: 3px;
+  }
+  h3 { color: #1a5276; font-size: 11.5pt; margin: 14px 0 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
+  li { margin: 2.5px 0; }
+  table {
+    border-collapse: collapse; width: 100%; margin: 8px 0 12px 0;
+    font-size: 9.3pt; page-break-inside: auto;
+  }
+  th, td { border: 1px solid #b9c6d1; padding: 4px 7px; vertical-align: top; text-align: left; }
+  th { background: #dcebf7; color: #14406b; font-weight: bold; }
+  tr:nth-child(even) td { background: #f5fafd; }
+  tr { page-break-inside: avoid; }
+  img { max-width: 100%; }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 8.8pt;
+    background: #eef1f4; padding: 1px 4px; border-radius: 3px; color: #1a5276;
+  }
+  blockquote {
+    border-left: 4px solid #2e86c1; margin: 8px 0; padding: 6px 12px;
+    color: #3c4858; background: #eef6fc;
+  }
+  blockquote p { margin: 3px 0; }
+  hr { border: none; border-top: 1px dashed #aab7c2; margin: 14px 0; }
+  input[type=checkbox] { transform: scale(1.15); margin-right: 4px; }
+  strong { color: #14406b; }
+  </style>
+</head>
+<body>
+<h1 id="个人任务清单--d">个人任务清单 · D</h1>
+<p><strong>角色：上游对比、报告整合、汇报与提交</strong> <strong>一句话目标：</strong> 在 D0+11 前完成上游修复对比，在 D0+13 把全组材料整合成合规的 Lab4_Group6.zip 并提交 Canvas。</p>
+<blockquote>
+<p>时间基准 D0 = 2026-11-28（周六）。你的高峰在收尾（D0+10~D0+13）；前期（D0+1~5）只搭骨架不抢活。注意两条红线：<strong>上游查找必须在 patch.diff 保存之后</strong>、<strong>提交前必须清凭据</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="任务清单带-ddl">任务清单（带 DDL）</h2>
+<h3 id="第-1-阶段骨架搭建d01--d05">第 1 阶段：骨架搭建（D0+1 ~ D0+5）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+1（11/29）</strong> 定稿章节分工表并推送仓库：谁写哪一节、向谁交、截止日</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+2（11/30）</strong> report 模板（封面/章节/表格样式）＋ slides 模板（问题 → 修复 → 验证证据 → 对 Agent 的评价）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+3（12/1）</strong> zip 打包脚本骨架＋文件清单核对表（与作业提交表逐项对应）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+5（12/3）</strong> README.md 骨架：代码与数据来源、版本、环境准备、应用补丁与运行测试步骤、文件索引、已知限制（占位，收齐后填充）</li>
+</ul>
+<h3 id="第-2-阶段上游对比d010--d011">第 2 阶段：上游对比（D0+10 ~ D0+11）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）【硬节点】</strong> 确认收到 C 保存的最终 patch.diff 与结果归档后，才开始查阅上游修复（防污染）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）</strong> 查找上游修复提交/安全修复说明：commit 记录、CVE 条目、安全公告；记录链接与查找范围</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+11（12/9）</strong> 对比四项：修复思路、修改范围、兼容性、测试覆盖</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+11（12/9）</strong> 若参考上游后需再改本组补丁 → 交 C 修改并重新验证，改动单独说明</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+11（12/9）</strong> 若找不到可核实的上游修复 → 记录查找范围与证据缺口，不猜测参考答案</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+11（12/9）</strong> 报告「上游修复对比」章节完成</li>
+</ul>
+<h3 id="第-3-阶段整合与汇报d012">第 3 阶段：整合与汇报（D0+12）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+12（12/10）</strong> 收齐全员章节，整合 report.pdf：成员与分工、环境版本、根因分析、四种配置对比、补丁说明、测试结果、Agent 轨迹审查、上游对比及局限性（6–10 页）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+12（12/10）</strong> 核对：结论都能对应到代码或日志；引用附件而非重复长文</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+12（12/10）</strong> slides 定稿：重点展示问题、修复、验证证据及对 Agent 的评价</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+12（12/10）</strong> 收齐并核对各成员讲解准备（PPT 页面）；如需线上快速对一遍由 D 发起（可选）</li>
+</ul>
+<h3 id="第-4-阶段提交d013">第 4 阶段：提交（D0+13）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+13（12/11）上午</strong> 凭据检查：日志中删除 API Key、Token；个人绝对路径改为相对路径</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+13（12/11）上午</strong> 完整性核对：report.pdf / patch.diff / tests/ / agent_logs/ / results/ / README.md / slides 七项齐全；缺项在 README 明确列出，不留空文件</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+13（12/11）</strong> 打包 Lab4_Group6.zip 并上传 Canvas（一名成员提交）；本地保留备份</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+13（12/11）</strong> 提交后在组群确认；待课堂汇报通知，组织增量准备</li>
+</ul>
+<h2 id="报告章节">报告章节</h2>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+上游修复对比 / 结论与对 Agent 的评价＋统稿（D0+11 / D0+12）</li>
+</ul>
+<hr />
+<h2 id="交付物">交付物</h2>
+<table>
+<thead>
+<tr class="header">
+<th>交付物</th>
+<th>DDL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>report/slides 模板＋章节分工表</td>
+<td>D0+2</td>
+</tr>
+<tr class="even">
+<td>README.md 骨架</td>
+<td>D0+5</td>
+</tr>
+<tr class="odd">
+<td>上游查找记录（链接＋查找范围）</td>
+<td>D0+10</td>
+</tr>
+<tr class="even">
+<td>上游对比（思路/范围/兼容性/覆盖）</td>
+<td>D0+11</td>
+</tr>
+<tr class="odd">
+<td>report.pdf（6–10 页，统稿）＋slides 定稿</td>
+<td>D0+12</td>
+</tr>
+<tr class="even">
+<td>Lab4_Group6.zip（Canvas 提交＋本地备份）</td>
+<td>D0+13</td>
+</tr>
+</tbody>
+</table>
+<h2 id="与队友的接口">与队友的接口</h2>
+<ul>
+<li>给 <strong>全组</strong>：模板与章节分工表（D0+2）、README 骨架（D0+5）；</li>
+<li>给 <strong>C</strong>：上游对比结论（D0+11，如需再改补丁）；</li>
+<li>收 <strong>A</strong> 的环境/根因/局限性章节（D0+7 / D0+10）、<strong>B</strong> 的对比与轨迹章节（D0+9）、<strong>C</strong> 的补丁与测试章节（D0+11）＋patch.diff（D0+10）。</li>
+</ul>
+<h2 id="报告与展示">报告与展示</h2>
+<ul>
+<li>报告章节：「上游修复对比」「结论与对 Agent 的评价」＋统稿；</li>
+<li>PPT：自备 1 页（上游对比表）＋拼装全组页面；</li>
+<li>展示 3 min：上游对比、整体结论、对 Agent 的评价与局限性；负责组织 Q&amp;A。</li>
+</ul>
+<h2 id="风险提醒">风险提醒</h2>
+<ul>
+<li><strong>上游查找必须在 patch.diff 保存之后（否则污染本组分析）</strong>——收到 C 的确认再动手；</li>
+<li>找不到上游就记录证据缺口，不猜测、不求助教要答案；</li>
+<li>提交前必须清凭据、改相对路径；缺项如实写入 README；</li>
+<li>不代写他人章节内容，只做整合与一致性核对；</li>
+<li>若截止前某成员章节缺失：先在 README 列缺项按作业要求提交，不空转等。</li>
+</ul>
+</body>
+</html>

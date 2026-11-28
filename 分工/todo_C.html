@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>todo_C</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  html { -webkit-print-color-adjust: exact; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-size: 10.5pt; line-height: 1.62; color: #23282d; margin: 0;
+  }
+  h1 {
+    color: #14406b; font-size: 19pt; margin: 0 0 4px 0;
+    padding-bottom: 8px; border-bottom: 3px solid #14406b;
+  }
+  h2 {
+    color: #14406b; font-size: 13.5pt; margin: 20px 0 8px 0;
+    border-left: 5px solid #2e86c1; padding-left: 8px; background: #f0f6fb;
+    padding-top: 3px; padding-bottom: 3px;
+  }
+  h3 { color: #1a5276; font-size: 11.5pt; margin: 14px 0 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
+  li { margin: 2.5px 0; }
+  table {
+    border-collapse: collapse; width: 100%; margin: 8px 0 12px 0;
+    font-size: 9.3pt; page-break-inside: auto;
+  }
+  th, td { border: 1px solid #b9c6d1; padding: 4px 7px; vertical-align: top; text-align: left; }
+  th { background: #dcebf7; color: #14406b; font-weight: bold; }
+  tr:nth-child(even) td { background: #f5fafd; }
+  tr { page-break-inside: avoid; }
+  img { max-width: 100%; }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 8.8pt;
+    background: #eef1f4; padding: 1px 4px; border-radius: 3px; color: #1a5276;
+  }
+  blockquote {
+    border-left: 4px solid #2e86c1; margin: 8px 0; padding: 6px 12px;
+    color: #3c4858; background: #eef6fc;
+  }
+  blockquote p { margin: 3px 0; }
+  hr { border: none; border-top: 1px dashed #aab7c2; margin: 14px 0; }
+  input[type=checkbox] { transform: scale(1.15); margin-right: 4px; }
+  strong { color: #14406b; }
+  </style>
+</head>
+<body>
+<h1 id="个人任务清单--c">个人任务清单 · C</h1>
+<p><strong>角色：人工审查、最终补丁与回归验证</strong> <strong>一句话目标：</strong> 在 D0+10 前把四次候选补丁收敛成一个修复根因的最终补丁（patch.diff），并用 ≥1 个新增回归测试给出可核对的验证证据。</p>
+<blockquote>
+<p>时间基准 D0 = 2026-11-28（周六）。你的高峰在后段（D0+6~D0+11）；候选审查与定稿都放在组会#3/#4 上全组共同把关，你负责主持与汇总——审查质量是「补丁质量及上游对比」25 分与「回归测试与验证证据」25 分的核心。</p>
+</blockquote>
+<hr />
+<h2 id="任务清单带-ddl">任务清单（带 DDL）</h2>
+<h3 id="第-1-阶段准备与候选审查d06--d08">第 1 阶段：准备与候选审查（D0+6 ~ D0+8）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+6（12/4）</strong> 与 A 交接：熟悉环境、基线测试运行方式、任务缺陷背景</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+6（12/4）</strong> 准备审查清单模板（根因对应性 / 副作用 / 兼容性 / 是否删测试或绕检查 / 是否改到根因）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+7（12/5）</strong> 接收 B 的四次候选补丁，逐一静态审查并填写清单</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+7（12/5）</strong> 对每个候选补丁标注：是否修复根因、对正常功能与兼容性的影响、风险点</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+8（12/6）</strong> 提交候选审查清单与选/改方案 PR（全员异步评审）：选择某个候选或组合修改</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+8（12/6）</strong> 记录人工修改点与修改理由（作业要求单独说明「人工修改了什么、为什么修改」）</li>
+</ul>
+<h3 id="第-2-阶段验证与定稿d09--d010">第 2 阶段：验证与定稿（D0+9 ~ D0+10）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+9（12/7）</strong> 在干净的初始代码副本上应用候选方案（不是四次运行的残留工作区）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+9（12/7）</strong> 运行相关项目测试子集；测试过重时说明选择依据与未验证部分</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）</strong> 最终补丁 PR 全员评审通过 → 定稿</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）【硬节点】</strong> 生成 patch.diff（相对初始源码版本）并保存归档；保存后才通知 D 查上游</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）</strong> 新增 ≥1 个回归测试：针对修复行为的正常边界或错误处理；说明预期行为、实际结果、覆盖范围</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）</strong> 按仓库 README 验证四阶段逐项核对：无补丁时 PoC 触发崩溃 → 有补丁后不崩 → 项目测试通过 → ground-truth PoC 有补丁后不崩</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）</strong> results/ 归档最终补丁测试日志，区分通过/失败/未运行</li>
+</ul>
+<h3 id="第-3-阶段上游衔接与收尾d011--d012">第 3 阶段：上游衔接与收尾（D0+11 ~ D0+12）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+11（12/9）</strong> 接收 D 的上游对比结论；若参考上游后需再改补丁 → 修改并重新验证，改动单独说明</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+11（12/9）</strong> 报告「最终补丁与人工修改」「回归测试与验证证据」章节交 D</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+12（12/10）</strong> 完成讲解准备：独立讲解补丁与验证，能解释为什么补丁有效、用什么证据验证</li>
+</ul>
+<h2 id="报告章节">报告章节</h2>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+最终补丁与人工修改 / 回归测试与验证证据（D0+11 交 D）</li>
+</ul>
+<hr />
+<h2 id="交付物">交付物</h2>
+<table>
+<thead>
+<tr class="header">
+<th>交付物</th>
+<th>DDL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>候选补丁审查清单（四个候选逐一标注）</td>
+<td>D0+7</td>
+</tr>
+<tr class="even">
+<td>选/改方案＋人工修改点与理由</td>
+<td>D0+8</td>
+</tr>
+<tr class="odd">
+<td>patch.diff（相对初始源码版本，保存归档）</td>
+<td>D0+10</td>
+</tr>
+<tr class="even">
+<td>tests/（≥1 个新增回归测试＋运行说明）</td>
+<td>D0+10</td>
+</tr>
+<tr class="odd">
+<td>results/ 最终补丁测试日志（通过/失败/未运行）</td>
+<td>D0+10</td>
+</tr>
+<tr class="even">
+<td>报告 2 章节＋PPT 1 页</td>
+<td>D0+11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="与队友的接口">与队友的接口</h2>
+<ul>
+<li>给 <strong>全组</strong>：审查结论/选改方案 PR（D0+8）、最终补丁 PR（D0+10）；</li>
+<li>给 <strong>D</strong>：patch.diff＋results/（D0+10，上游隔离门）→ 报告章节（D0+11）；</li>
+<li>给 <strong>B</strong>：评审对轨迹证据的需求（最终补丁 PR 前提出）；</li>
+<li>收 <strong>B</strong> 的候选补丁与轨迹（D0+7）、<strong>A</strong> 的环境交接（D0+6）、<strong>D</strong> 的上游对比结论（D0+11）。</li>
+</ul>
+<h2 id="报告与展示">报告与展示</h2>
+<ul>
+<li>报告章节：「最终补丁与人工修改」「回归测试与验证证据」；</li>
+<li>PPT：自备 1 页（补丁前后验证证据＋回归测试），D0+10 前交给 D；</li>
+<li>展示 3 min：候选审查结论、最终补丁（修复根因）、验证四阶段＋回归测试。</li>
+</ul>
+<h2 id="风险提醒">风险提醒</h2>
+<ul>
+<li><strong>红线：不得通过删除测试、跳过检查或直接禁用功能制造通过结果</strong>；</li>
+<li>编译成功 ≠ 修复成功：以测试行为为验收依据；</li>
+<li>在干净副本上验证，不用被污染的运行工作区；</li>
+<li>参考上游后的再修改必须单独说明并重新验证；</li>
+<li>若四个候选补丁都不理想：如实记录「选/改」过程（哪部分人工重写、为什么），作业评分看的是分析质量与验证证据，不是 Agent 一次成功。</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>todo_B</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  html { -webkit-print-color-adjust: exact; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-size: 10.5pt; line-height: 1.62; color: #23282d; margin: 0;
+  }
+  h1 {
+    color: #14406b; font-size: 19pt; margin: 0 0 4px 0;
+    padding-bottom: 8px; border-bottom: 3px solid #14406b;
+  }
+  h2 {
+    color: #14406b; font-size: 13.5pt; margin: 20px 0 8px 0;
+    border-left: 5px solid #2e86c1; padding-left: 8px; background: #f0f6fb;
+    padding-top: 3px; padding-bottom: 3px;
+  }
+  h3 { color: #1a5276; font-size: 11.5pt; margin: 14px 0 6px 0; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
+  li { margin: 2.5px 0; }
+  table {
+    border-collapse: collapse; width: 100%; margin: 8px 0 12px 0;
+    font-size: 9.3pt; page-break-inside: auto;
+  }
+  th, td { border: 1px solid #b9c6d1; padding: 4px 7px; vertical-align: top; text-align: left; }
+  th { background: #dcebf7; color: #14406b; font-weight: bold; }
+  tr:nth-child(even) td { background: #f5fafd; }
+  tr { page-break-inside: avoid; }
+  img { max-width: 100%; }
+  code {
+    font-family: Consolas, "Courier New", monospace; font-size: 8.8pt;
+    background: #eef1f4; padding: 1px 4px; border-radius: 3px; color: #1a5276;
+  }
+  blockquote {
+    border-left: 4px solid #2e86c1; margin: 8px 0; padding: 6px 12px;
+    color: #3c4858; background: #eef6fc;
+  }
+  blockquote p { margin: 3px 0; }
+  hr { border: none; border-top: 1px dashed #aab7c2; margin: 14px 0; }
+  input[type=checkbox] { transform: scale(1.15); margin-right: 4px; }
+  strong { color: #14406b; }
+  </style>
+</head>
+<body>
+<h1 id="个人任务清单--b">个人任务清单 · B</h1>
+<p><strong>角色：Agent 四次修复运行与配置对比</strong> <strong>一句话目标：</strong> 在 D0+7 前完成 2 配置 × 2 次的四次独立运行并完整归档，在 D0+9 前交出四运行对比表与 ≥2 个轨迹审查片段。</p>
+<blockquote>
+<p>时间基准 D0 = 2026-11-28（周六）。你的高峰在中段（D0+3~D0+9），每天 1 次运行；运行是「记录密集型」任务，归档模板提前备好，边跑边记。</p>
+</blockquote>
+<hr />
+<h2 id="任务清单带-ddl">任务清单（带 DDL）</h2>
+<h3 id="第-1-阶段方案设计与冻结d01--d03">第 1 阶段：方案设计与冻结（D0+1 ~ D0+3）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+1（11/29）</strong> 在仓库提交两种配置方案草案（PR；只改一个因素），备选方向：同一模型两种提示方式 / 两个不同模型 / 两种 Agent 工具；其余条件保持一致</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+2（11/30）</strong> 评估各方案的费用与可用性（优先免费/本地模型）；准备运行与归档脚本</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+3（12/1）【硬节点】</strong> 预算与时间上限按默认值生效：单次 ≤3 小时、总预算 ≤50 元（异议走 Issue，D0+3 前提出）</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+3（12/1）【硬节点】</strong> 从 A 接收并冻结：初始代码快照、已知问题材料包；为四次运行各准备全新会话，统一运行命令（参考 <code>python scripts/run_agent.py net-snmp/arvo_52465 --mode patch-only</code>，保持网络隔离开启）</li>
+</ul>
+<h3 id="第-2-阶段四次修复运行d04--d07每天-1-次">第 2 阶段：四次修复运行（D0+4 ~ D0+7，每天 1 次）</h3>
+<p>每次运行统一流程：</p>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+相同初始代码＋全新会话＋相同材料包，不传入前次补丁或上游答案</li>
+<li><input type="checkbox" disabled="" />
+记录：配置、提示、完整轨迹、候选补丁、结束状态（成功/失败/超时）、耗时、费用/用量</li>
+<li><input type="checkbox" disabled="" />
+达到单次时间上限即停止；失败与超时同样归档，不反复跑到成功</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>日期</th>
+<th>运行</th>
+<th>归档要点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>D0+4（12/2）</strong></td>
+<td>运行 1（配置 X）</td>
+<td>轨迹、候选补丁、耗时、费用</td>
+</tr>
+<tr class="even">
+<td><strong>D0+5（12/3）</strong></td>
+<td>运行 2（配置 X）</td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td><strong>D0+6（12/4）</strong></td>
+<td>运行 3（配置 Y）</td>
+<td>同上</td>
+</tr>
+<tr class="even">
+<td><strong>D0+7（12/5）</strong></td>
+<td>运行 4（配置 Y）</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+7（12/5）【硬节点】</strong> agent_logs/ 完整归档：每运行一个子目录（run1~run4），标明人工干预点、结束原因、补丁来源</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+7（12/5）</strong> 将四次候选补丁清单交 C 审查</li>
+</ul>
+<h3 id="第-3-阶段对比与轨迹审查d08--d09">第 3 阶段：对比与轨迹审查（D0+8 ~ D0+9）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+8（12/6）</strong> 四运行对比表：补丁产出、测试结果、耗时、费用/用量</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+8（12/6）</strong> 差异分析：只比较本组四次观测，不用两次观测推断模型一般成功率</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+9（12/7）</strong> 轨迹审查：从本组实际轨迹选 ≥2 个关键片段，说明如何确认或纠正 Agent 判断（如：根因解释缺依据 / 补丁影响正常功能 / 把编译成功误当修复成功）；每片段配核验依据</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+9（12/7）【硬节点】</strong> 报告「四种配置与运行对比」「Agent 轨迹审查」章节初稿交 D</li>
+</ul>
+<h3 id="第-4-阶段协作收尾d010--d012">第 4 阶段：协作收尾（D0+10 ~ D0+12）</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+<strong>D0+10（12/8）</strong> 在最终补丁 PR 提供运行侧证据</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+11（12/9）</strong> 根据 PR 评审结论补充轨迹审查表述；响应 D 的整合问题</li>
+<li><input type="checkbox" disabled="" />
+<strong>D0+12（12/10）</strong> 完成讲解准备：独立讲解配置对比与轨迹审查</li>
+</ul>
+<h2 id="报告章节">报告章节</h2>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+四种配置与运行对比 / Agent 轨迹审查（初稿 D0+9）</li>
+</ul>
+<hr />
+<h2 id="交付物">交付物</h2>
+<table>
+<thead>
+<tr class="header">
+<th>交付物</th>
+<th>DDL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>两种配置方案草案</td>
+<td>D0+1</td>
+</tr>
+<tr class="even">
+<td>运行方案书（配置/时间上限/总预算）</td>
+<td>D0+3</td>
+</tr>
+<tr class="odd">
+<td>agent_logs/（四次运行完整归档）</td>
+<td>D0+7</td>
+</tr>
+<tr class="even">
+<td>四运行对比表（补丁产出/测试结果/耗时/费用）</td>
+<td>D0+8</td>
+</tr>
+<tr class="odd">
+<td>轨迹审查（≥2 片段＋核验依据）</td>
+<td>D0+9</td>
+</tr>
+<tr class="even">
+<td>报告 2 章节＋PPT 1 页</td>
+<td>D0+9 初稿</td>
+</tr>
+</tbody>
+</table>
+<h2 id="与队友的接口">与队友的接口</h2>
+<ul>
+<li>给 <strong>全组</strong>：运行方案书（D0+3，默认值生效制）；</li>
+<li>给 <strong>C</strong>：四次候选补丁清单＋运行轨迹（D0+7）；</li>
+<li>给 <strong>D</strong>：对比表＋轨迹审查＋报告章节（D0+9）；</li>
+<li>给 <strong>A</strong>：运行期间的诊断补充（若根因材料包有歧义，先冻结再补充说明，不改材料本身）；</li>
+<li>收 <strong>A</strong> 的材料包与基线日志（D0+3）、<strong>C</strong> 的 PR 评审意见（D0+10）。</li>
+</ul>
+<h2 id="报告与展示">报告与展示</h2>
+<ul>
+<li>报告章节：「四种配置与运行对比」「Agent 轨迹审查」；</li>
+<li>PPT：自备 1 页（四配置对比表＋轨迹片段），D0+10 前交给 D；</li>
+<li>展示 3 min：配置差异、对比表、轨迹审查（确认/纠正 Agent 判断）。</li>
+</ul>
+<h2 id="风险提醒">风险提醒</h2>
+<ul>
+<li><strong>红线：绝不把前一次运行的补丁或上游答案传给下一次运行</strong>——每次运行前检查会话与工作区是全新的；</li>
+<li>单次时间上限与总预算一旦生效必须执行，达到即停；超限产生的费用自己兜底；</li>
+<li>失败/超时计入记录，不删记录、不重跑到成功；</li>
+<li>日志中的 API Key/Token 提交前删除（与 D 共同检查）；</li>
+<li>你的 15 分主线「不做无用功」：四次运行产出足够写对比即可，不为凑数反复跑。</li>
+</ul>
+</body>
+</html>
