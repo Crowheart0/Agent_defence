@@ -1,0 +1,21 @@
+# 凭据与敏感文件（绝不入库）
+token.txt
+*.token
+*_token*
+.env
+*.pem
+*.key
+id_rsa*
+
+# 临时与本地文件
+__pycache__/
+*.pyc
+.gradio/
+.idea/
+.vscode/
+*.tmp
+.DS_Store
+
+# 本地构建产物（WSL/Docker 生成）
+out_logs/
+netsnmp-asan/

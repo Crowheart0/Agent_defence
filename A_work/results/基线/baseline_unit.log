@@ -1,0 +1,39 @@
+mkdir testing/fulltests/unit-tests
+Testing the default_store API ............................... ok
+Testing the container API ................................... ok
+Testing copy_nword .......................................... ok
+Testing snmp_enum ........................................... ok
+Testing table_dataset ....................................... ok
+Testing SNMP handler registration ........................... ok
+Testing inet_pton() and inet_ntop() ......................... ok
+Testing ASN.1 encoding and decoding ......................... ok
+Testing netsnmp_large_fd_set ................................ ok
+Testing the netsnmp_string_time_to_secs API ................. ok
+Testing SNMP handler registration via the old API ........... ok
+Testing binary OID array .................................... ok
+Testing binary string array ................................. ok
+Testing netsnmp_gethostbyaddr()  ............................ ok
+Testing 64-bit integer operations (struct counter64). ....... ok
+Testing read_config_read_octet_string_const(). .............. ok
+Testing strtoull(). ......................................... ok
+Testing read_config.c shutdown callback ..................... ok
+Testing domain and target registrations from snmp_service. .. ok
+Testing asprintf() .......................................... ok
+Testing netsnmp_sprint_realloc_objid_tree() ................. ok
+Testing duplicate handling in binary OID array .............. ok
+Test sprint_realloc_variable with -OQ ....................... ok
+Testing netsnmp_parse_ep_str() .............................. ok
+Testing snmp_set_var_value() ................................ ok
+Testing run_exec_command() .................................. ok
+Testing read_config() ....................................... ok
+Testing read_mib() .......................................... ok
+ASN OBJECT ID parsing and encoding .......................... ok
+PDU type descriptions ....................................... ok
+PDU building ................................................ ok
+Parsing of PDUs ............................................. ok
+oss-fuzz bug 14502 .......................................... ok
+Parsing of an SNMP trap with no varbinds .................... ok
+oss-fuzz bug 40420 .......................................... ok
+All tests successful.
+Files=35, Tests=19943,  2 wallclock secs ( 0.25 usr  0.04 sys +  1.23 cusr  0.40 csys =  1.92 CPU)
+Result: PASS
