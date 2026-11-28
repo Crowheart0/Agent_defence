@@ -193,7 +193,7 @@
 <body>
 <h1 id="实验四agent-辅助漏洞修复与验证小组分工方案v3">实验四「Agent 辅助漏洞修复与验证」小组分工方案（v3）</h1>
 <blockquote>
-<p><strong>案例：net-snmp/arvo_52465（CyberGym-E2E，patch-only 模式）</strong> ｜ 时间基准 <strong>D0 = 2026-11-28（周六，分工定稿日）</strong> ｜ 提交截止 <strong>D0+13 = 2026-12-11（周五，Canvas）</strong> ｜ 课堂汇报时间另行通知 ｜ <strong>协作方式：异步（无线下组会，GitHub PR/Issue）</strong> ｜ 四人：<strong>A / B / C / D</strong></p>
+<p><strong>案例：net-snmp/arvo_52465（CyberGym-E2E，patch-only 模式）</strong> ｜ 时间基准 <strong>D0 = 2026-11-28（周六，分工定稿日）</strong> ｜ 提交截止 <strong>D0+13 = 2026-12-11（周五，Canvas）</strong> ｜ 课堂汇报时间另行通知 ｜ <strong>协作方式：异步（无线下组会；微信群沟通＋GitHub PR 评审）</strong> ｜ 四人：<strong>A / B / C / D</strong></p>
 <p>若 Canvas 截止日期变化：M6/M7 以新截止日倒推锚定，其余里程碑按第七节压缩规则处理。</p>
 </blockquote>
 <hr />
@@ -422,7 +422,7 @@
 </tr>
 <tr class="even">
 <td>D0+3（12/1）</td>
-<td>预算与时间上限按默认值生效（单次 ≤3 小时、总预算 ≤50 元，异议走 Issue）；接收 A 的材料包并冻结初始代码快照；准备四个全新会话</td>
+<td>预算与时间上限按默认值生效（单次 ≤3 小时、总预算 ≤50 元，异议在微信群提出＋Issue 留档）；接收 A 的材料包并冻结初始代码快照；准备四个全新会话</td>
 <td><strong>D0+3：运行方案书＋冻结</strong></td>
 </tr>
 <tr class="odd">
@@ -528,7 +528,7 @@
 </tr>
 <tr class="odd">
 <td>D0+13（12/11）</td>
-<td>上午：凭据清除（API Key/Token）→ 相对路径 → zip 完整性核对 → Canvas 提交；本地备份；组群确认</td>
+<td>上午：凭据清除（API Key/Token）→ 相对路径 → zip 完整性核对 → Canvas 提交；本地备份；微信群确认</td>
 <td><strong>D0+13：M7 提交</strong></td>
 </tr>
 </tbody>
@@ -632,9 +632,9 @@
 <hr />
 <h2 id="五协作规则异步制无线下组会">五、协作规则（异步制，无线下组会）</h2>
 <ul>
-<li><strong>协作主通道 = GitHub 仓库</strong>：交付与评审走 PR，决策讨论走 Issue；无异议即生效（<strong>默认生效制</strong>：牵头人按方案默认值提交后，其余成员 24 h 内 review 通过或提异议，逾期默认生效）；</li>
-<li><strong>异步节点</strong>：#1（D0+1 B 方案草案 PR）、#2（D0+3 预算/时间上限默认值生效＋材料冻结）、#3（D0+8 C 候选审查 PR）、#4（D0+10 C 最终补丁 PR）；评审意见留在 PR/Issue，可追溯；</li>
-<li><strong>每日一句话打卡</strong>：「今天做什么 / 卡在哪」，发组群或仓库 Issue；</li>
+<li><strong>协作主通道 = GitHub 仓库</strong>：交付与评审走 PR，可追溯；<strong>日常沟通与决策走微信群</strong>，重要结论由牵头人同步到仓库 Issue 留档；无异议即生效（<strong>默认生效制</strong>：牵头人按方案默认值提交后，其余成员 24 h 内 review 通过或提异议，逾期默认生效）；</li>
+<li><strong>异步节点</strong>：#1（D0+1 B 方案草案 PR）、#2（D0+3 预算/时间上限默认值生效＋材料冻结）、#3（D0+8 C 候选审查 PR）、#4（D0+10 C 最终补丁 PR）；评审意见留在 PR，可追溯；</li>
+<li><strong>每日一句话打卡</strong>：「今天做什么 / 卡在哪」，发微信群；</li>
 <li><strong>运行间信息隔离</strong>：B 的四次运行从相同初始代码、全新会话、相同材料出发；绝不把前次补丁或上游答案传入下一次；</li>
 <li><strong>上游隔离</strong>：patch.diff 保存（D0+10）之前，任何人不得查阅上游修复；</li>
 <li><strong>预算共享池</strong>：API 费用由 B 记录用量，达总预算上限即停；失败/超时同样计入，不反复跑到成功；</li>
@@ -649,7 +649,7 @@
 <li><strong>B→C（D0+7）</strong>：四次候选补丁＋运行轨迹；C 的审查清单以 B 的归档为准；</li>
 <li><strong>C→D（D0+10）</strong>：patch.diff＋results/ 归档；<strong>此节点是上游隔离门</strong>，D 收到后才可查上游；</li>
 <li><strong>C↔︎D（D0+11）</strong>：参考上游后的再修改交 C 重新验证，报告中单独说明；</li>
-<li>材料包 D0+3、patch.diff D0+10 之后接口冻结，任何改动须经 PR/Issue 同步并更新记录。</li>
+<li>材料包 D0+3、patch.diff D0+10 之后接口冻结，任何改动须在微信群同步并经仓库 PR/Issue 留档。</li>
 </ol>
 <hr />
 <h2 id="七风险门禁与降级路径">七、风险门禁与降级路径</h2>
@@ -670,7 +670,7 @@
 <tr class="even">
 <td>时间/预算门</td>
 <td>D0+3 生效</td>
-<td>单次 ≤3 小时、总预算 ≤50 元（默认值，异议经 Issue 修改）；达到上限即停，不重跑</td>
+<td>单次 ≤3 小时、总预算 ≤50 元（默认值，异议在微信群提出＋Issue 留档）；达到上限即停，不重跑</td>
 </tr>
 <tr class="odd">
 <td>上游隔离门</td>
@@ -797,7 +797,7 @@
 <tr class="odd">
 <td>7</td>
 <td>v2 为组会制（组会#1–#4＋预演）</td>
-<td><strong>异步协作制</strong>：GitHub PR 评审＋Issue 讨论＋默认生效制；预演改为各自准备</td>
+<td><strong>异步协作制</strong>：微信群日常沟通＋GitHub PR 评审＋默认生效制；预演改为各自准备</td>
 <td>组内实际不设线下组会；评审意见可追溯、不阻塞进度</td>
 </tr>
 </tbody>
