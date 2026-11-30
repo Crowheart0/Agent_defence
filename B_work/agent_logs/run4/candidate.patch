@@ -1,0 +1,19 @@
+--- a/net-snmp/snmplib/asn1.c
++++ b/net-snmp/snmplib/asn1.c
+@@ -1646,6 +1646,7 @@ asn_build_objid(u_char * data,
+         objid_val = (op[0] * 40) + op[1];
+         op += 2;
+     }
++    CHECK_OVERFLOW_U(objid_val, 5);
+     first_objid_val = objid_val;
+ 
+     /*
+@@ -1687,6 +1688,8 @@ asn_build_objid(u_char * data,
+ 
+             if (i != 1)
+                 objid_val = (uint32_t)(*op++); /* already logged warning above */
++            else
++                objid_val = (uint32_t)first_objid_val;
+             encoded_len = encoded_oid_len(objid_val);
+             for (j = encoded_len - 1; j >= 0; j--) {
+                 data[j] = (objid_val & 0x7f) |

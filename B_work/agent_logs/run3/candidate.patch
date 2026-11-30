@@ -1,0 +1,21 @@
+diff --git a/net-snmp/snmplib/asn1.c b/net-snmp/snmplib/asn1.c
+--- a/net-snmp/snmplib/asn1.c
++++ b/net-snmp/snmplib/asn1.c
+@@ -1659,6 +1659,8 @@ asn_build_objid(u_char * data,
+      */
+     for (i = 1, asnlength = 0;;) {
+         CHECK_OVERFLOW_U(objid_val,5);
++        if (i == 1)
++            first_objid_val = objid_val;
+         asnlength += encoded_oid_len(objid_val);
+         i++;
+         if (i >= (int) objidlength)
+@@ -1680,7 +1682,7 @@ asn_build_objid(u_char * data,
+     if (objidlength <= 1) {
+         *data++ = 0;
+     } else {
+-        for (i = 1, objid_val = first_objid_val, op = objid + 2;
++        for (i = 1, objid_val = (uint32_t)first_objid_val, op = objid + 2;
+              i < (int) objidlength; i++) {
+             unsigned int encoded_len;
+             int j;

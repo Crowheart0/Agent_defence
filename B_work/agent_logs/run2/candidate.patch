@@ -1,0 +1,25 @@
+--- snmplib/asn1.c
++++ snmplib/asn1.c
+@@ -1400,7 +1400,7 @@
+         }
+         *data++ = (u_char) (0x01 | ASN_LONG_LEN);
+         *data++ = (u_char) length;
+-    } else {                    /* 0xFF < length <= 0xFFFF */
++    } else if (length <= 0xFFFF) {                    /* 0xFF < length <= 0xFFFF */
+         if (*datalength < 3) {
+             snprintf(ebuf, sizeof(ebuf),
+                     "%s: bad length < 3 :%lu, %lu", errpre,
+@@ -1412,6 +1412,13 @@
+         *data++ = (u_char) (0x02 | ASN_LONG_LEN);
+         *data++ = (u_char) ((length >> 8) & 0xFF);
+         *data++ = (u_char) (length & 0xFF);
++    } else {
++        snprintf(ebuf, sizeof(ebuf),
++                "%s: length %lu too large (> 65535)", errpre,
++                (unsigned long)length);
++        ebuf[ sizeof(ebuf)-1 ] = 0;
++        ERROR_MSG(ebuf);
++        return NULL;
+     }
+     *datalength -= (data - start_data);
+     return data;
