@@ -1,0 +1,32 @@
+--- final patch: patch --dry-run -p1 (from /src) ---
+checking file net-snmp/agent/mibgroup/agentx/protocol.c
+checking file net-snmp/snmplib/asn1.c
+exit=0
+--- final patch: patch --dry-run -p2 (from /src/net-snmp) ---
+checking file agent/mibgroup/agentx/protocol.c
+checking file snmplib/asn1.c
+exit=0
+--- B run1: patch --dry-run -p1 (from /src) ---
+checking file net-snmp/snmplib/asn1.c
+exit=0
+--- B run2: patch --dry-run -p1 (from /src) ---
+can't find file to patch at input line 3
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|--- snmplib/asn1.c
+|+++ snmplib/asn1.c
+--------------------------
+No file to patch.  Skipping patch.
+2 out of 2 hunks ignored
+exit=1
+--- B run3: patch --dry-run -p1 (from /src) ---
+checking file net-snmp/snmplib/asn1.c
+exit=0
+--- B run4: patch --dry-run -p1 (from /src) ---
+checking file net-snmp/snmplib/asn1.c
+exit=0
+--- final patch: patch --dry-run -p2 (GitHub tarball net-snmp-763e9cd5...) ---
+checking file agent/mibgroup/agentx/protocol.c
+checking file snmplib/asn1.c
+exit=0
