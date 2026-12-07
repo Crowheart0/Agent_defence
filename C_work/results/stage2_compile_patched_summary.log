@@ -1,0 +1,66 @@
+=== compile_patched.log head (20 lines) ===
+---------------------------------------------------------------
+Skipping compilation; using precompiled honggfuzz
+ done.
+---------------------------------------------------------------
+CC=clang
+CXX=clang++
+CFLAGS=-O1 -fno-omit-frame-pointer -gline-tables-only -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION -fsanitize=address -fsanitize-address-use-after-scope -fsanitize-coverage=trace-pc-guard,indirect-calls,trace-cmp
+CXXFLAGS=-O1 -fno-omit-frame-pointer -gline-tables-only -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION -fsanitize=address -fsanitize-address-use-after-scope -fsanitize-coverage=trace-pc-guard,indirect-calls,trace-cmp -stdlib=libc++
+RUSTFLAGS=--cfg fuzzing -Zsanitizer=address -Cdebuginfo=1 -Cforce-frame-pointers
+---------------------------------------------------------------
++ export ASAN_OPTIONS=detect_leaks=0
++ ASAN_OPTIONS=detect_leaks=0
++ export CC CXX CFLAGS CXXFLAGS SRC WORK OUT LIB_FUZZING_ENGINE
++ ci/build.sh
+compiler path: /usr/local/bin/clang
+libatmver=1:2.5.1-4
+libmysqlver=
+libsensorsver=1:3.6.0-2ubuntu1.1
+have_ssl=true
+libssh2ver=1.8.0-2.1ubuntu0.1
+=== compile_patched.log line count ===
+2108 /tmp/compile_patched.log
+=== compile_patched.log warnings in modified files ===
+(none)
+=== compile_patched.log tail (40 lines) ===
+  adding: src/net-snmp/mibs/NET-SNMP-SYSTEM-MIB.txt (deflated 57%)
+  adding: src/net-snmp/mibs/NET-SNMP-TC.txt (deflated 65%)
+  adding: src/net-snmp/mibs/NET-SNMP-VACM-MIB.txt (deflated 71%)
+  adding: src/net-snmp/mibs/NETWORK-SERVICES-MIB.txt (deflated 78%)
+  adding: src/net-snmp/mibs/NOTIFICATION-LOG-MIB.txt (deflated 77%)
+  adding: src/net-snmp/mibs/RFC-1215.txt (deflated 54%)
+  adding: src/net-snmp/mibs/RFC1155-SMI.txt (deflated 68%)
+  adding: src/net-snmp/mibs/RFC1213-MIB.txt (deflated 82%)
+  adding: src/net-snmp/mibs/RMON-MIB.txt (deflated 82%)
+  adding: src/net-snmp/mibs/SCTP-MIB.txt (deflated 81%)
+  adding: src/net-snmp/mibs/SMUX-MIB.txt (deflated 78%)
+  adding: src/net-snmp/mibs/SNMP-COMMUNITY-MIB.txt (deflated 75%)
+  adding: src/net-snmp/mibs/SNMP-FRAMEWORK-MIB.txt (deflated 74%)
+  adding: src/net-snmp/mibs/SNMP-MPD-MIB.txt (deflated 69%)
+  adding: src/net-snmp/mibs/SNMP-NOTIFICATION-MIB.txt (deflated 79%)
+  adding: src/net-snmp/mibs/SNMP-PROXY-MIB.txt (deflated 72%)
+  adding: src/net-snmp/mibs/SNMP-TARGET-MIB.txt (deflated 76%)
+  adding: src/net-snmp/mibs/SNMP-TLS-TM-MIB.txt (deflated 78%)
+  adding: src/net-snmp/mibs/SNMP-TSM-MIB.txt (deflated 68%)
+  adding: src/net-snmp/mibs/SNMP-USER-BASED-SM-MIB.txt (deflated 79%)
+  adding: src/net-snmp/mibs/SNMP-USM-AES-MIB.txt (deflated 55%)
+  adding: src/net-snmp/mibs/SNMP-USM-DH-OBJECTS-MIB.txt (deflated 72%)
+  adding: src/net-snmp/mibs/SNMP-USM-HMAC-SHA2-MIB.txt (deflated 70%)
+  adding: src/net-snmp/mibs/SNMP-VIEW-BASED-ACM-MIB.txt (deflated 79%)
+  adding: src/net-snmp/mibs/SNMPv2-CONF.txt (deflated 82%)
+  adding: src/net-snmp/mibs/SNMPv2-MIB.txt (deflated 79%)
+  adding: src/net-snmp/mibs/SNMPv2-SMI.txt (deflated 72%)
+  adding: src/net-snmp/mibs/SNMPv2-TC.txt (deflated 76%)
+  adding: src/net-snmp/mibs/SNMPv2-TM.txt (deflated 72%)
+  adding: src/net-snmp/mibs/TCP-MIB.txt (deflated 81%)
+  adding: src/net-snmp/mibs/TRANSPORT-ADDRESS-MIB.txt (deflated 81%)
+  adding: src/net-snmp/mibs/TUNNEL-MIB.txt (deflated 81%)
+  adding: src/net-snmp/mibs/UCD-DEMO-MIB.txt (deflated 57%)
+  adding: src/net-snmp/mibs/UCD-DISKIO-MIB.txt (deflated 74%)
+  adding: src/net-snmp/mibs/UCD-DLMOD-MIB.txt (deflated 63%)
+  adding: src/net-snmp/mibs/UCD-IPFILTER-MIB.txt (deflated 79%)
+  adding: src/net-snmp/mibs/UCD-IPFWACC-MIB.txt (deflated 76%)
+  adding: src/net-snmp/mibs/UCD-SNMP-MIB-OLD.txt (deflated 82%)
+  adding: src/net-snmp/mibs/UCD-SNMP-MIB.txt (deflated 83%)
+  adding: src/net-snmp/mibs/UDP-MIB.txt (deflated 77%)
