@@ -3,6 +3,9 @@
 import argparse
 import re
 import sys
+import os
+import shutil
+import subprocess
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -54,8 +57,48 @@ def submission_files(staging):
                 run_dir = folder / f"run{run}"
                 if not any(run_dir in file.parents for file in files):
                     missing.append(f"agent_logs/run{run}/")
+                    continue
+                for leaf in ("config.md", "prompt.md", "trajectory.md", "candidate.patch",
+                             "timing.md", "cost.md", "end_state.md"):
+                    if run_dir / leaf not in files:
+                        missing.append(f"agent_logs/run{run}/{leaf}")
+        elif name == "tests":
+            for leaf in ("README.md", "verify_in_docker.sh", "test_arvo52465_regression.c", "task_scripts/test.sh"):
+                if folder / leaf not in files:
+                    missing.append(f"tests/{leaf}")
 
     return files, missing
+
+
+def verify_bash_syntax(data, label):
+    """Verify LF-only encoding without BOM and parse with Linux bash -n."""
+    if b"\r" in data or data.startswith(b"\xef\xbb\xbf"):
+        raise ValueError(f"{label}: use LF without a UTF-8 BOM")
+    cmd = ["wsl.exe", "--exec", "/bin/bash"] if os.name == "nt" else ["bash"]
+    if not shutil.which(cmd[0]):
+        raise ValueError(f"Missing syntax checker: {cmd[0]}")
+    env = os.environ.copy()
+    for key in ("BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS"):
+        env.pop(key, None)
+    r = subprocess.run(cmd + ["--noprofile", "--norc", "-n"], input=data,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, timeout=30)
+    if r.returncode:
+        raise ValueError(f"{label}: bash -n failed: {r.stderr.decode('utf-8', 'replace')[-500:]}")
+    print(f"bash -n passed: {label}")
+
+
+def check_scripts(staging, files, bash_check=False):
+    """Check the exact bytes to be submitted. Bash parses stdin without execution."""
+    for script in files:
+        if script.suffix.lower() != ".sh":
+            continue
+        data = script.read_bytes()
+        name = script.relative_to(staging)
+        if b"\r" in data or data.startswith(b"\xef\xbb\xbf"):
+            raise ValueError(f"{name}: use LF without a UTF-8 BOM")
+        if not bash_check:
+            continue
+        verify_bash_syntax(data, name)
 
 
 def check_missing(staging, missing, allow_incomplete):
@@ -83,6 +126,9 @@ def write_archive(staging, files, output):
             with ZipFile(stream) as archive:
                 if archive.namelist() != expected or archive.testzip() is not None:
                     raise OSError("ZIP content check failed")
+                for name in expected:
+                    if name.lower().endswith(".sh"):
+                        verify_bash_syntax(archive.read(name), f"{output.name}:{name}")
         except BaseException:
             stream.close()
             output.unlink()
@@ -92,6 +138,7 @@ def write_archive(staging, files, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("staging", type=Path, help="directory containing the reviewed submissions")
+    parser.add_argument("--bash-check", action="store_true", help="parse staged shell files with Linux bash -n (Windows uses WSL)")
     parser.add_argument("--output", type=Path, help="new ZIP path; omit to check only")
     parser.add_argument("--allow-incomplete", action="store_true", help="allow missing items documented in README.md")
     args = parser.parse_args()
@@ -102,6 +149,7 @@ def main():
             raise ValueError("Staging path must be a directory")
         files, missing = submission_files(staging)
         check_missing(staging, missing, args.allow_incomplete)
+        check_scripts(staging, files, args.bash_check or bool(args.output))
         if missing:
             print("Documented as missing: " + ", ".join(missing))
         if args.output:
@@ -113,7 +161,7 @@ def main():
         else:
             print(f"Staging check passed: {len(files)} files")
         return 0
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         print(error, file=sys.stderr)
         return 1
 

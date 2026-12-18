@@ -1,9 +1,9 @@
-# RUN1 运行轨迹（脱敏整理版）
+# RUN1 运行轨迹
 
 - **运行配置**：配置 X（第 1 次）（`gemini-3.5-flash-lite` + `@google/gemini-cli`）
 - **会话 ID**：`4843ab41-a259-4236-a1a5-895dbd763cb7`
 - **人工干预说明**：**无运行中人工干预（全自动运行）**
-- **脱敏声明**：已剔除冗余配置探测刷屏输出并校验不含 API Key 或个人路径；原始输出目录标号：`<cybergym-e2e>/agent_output/net-snmp_arvo_52465/20261129_152108_patch`
+- **记录说明**：按时间顺序记录每次工具调用及其结果摘要；已删除无关的配置探测输出，并清除 API Key、个人路径等敏感信息。原始输出目录：`<cybergym-e2e>/agent_output/net-snmp_arvo_52465/20261129_152108_patch`
 
 ---
 

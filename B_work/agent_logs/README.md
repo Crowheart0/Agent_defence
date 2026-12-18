@@ -18,7 +18,7 @@
 run{N}/
 ├── config.md        # 运行配置、控制变量、隔离与执行命令
 ├── prompt.md        # 提供给 Agent 的完整提示词原文
-├── trajectory.md    # 完整时间线轨迹（已脱敏、标明无运行中人工干预）
+├── trajectory.md    # 时间线轨迹（按时间顺序记录工具调用与结果摘要，已脱敏）
 ├── candidate.patch  # 产出的候选补丁
 ├── end_state.md     # 结束状态、验证结果与原因说明
 ├── timing.md        # 起止时间、纯 Agent 耗时、总耗时与工具调用次数
