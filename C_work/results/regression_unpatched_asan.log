@@ -1,0 +1,143 @@
+# test_arvo52465_regression (sizeof(oid)=8, tight_heap=1)
+# --- Group 1: Normal OID boundary cases ---
+ok 1 - empty_len0: asn_realloc_rbuild_objid succeeds (len=3)
+ok 2 - empty_len0: asn_build_objid (padded) returns non-NULL
+ok 3 - empty_len0: length accounting matches (actual=3, declared=3)
+ok 4 - empty_len0: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 5 - empty_len0: sentinel byte at offset 3 untouched (0xaa)
+ok 6 - empty_len0: exact-fit heap malloc(3) succeeds with zero remaining
+ok 7 - empty_len0: exact-fit heap bytes match reference
+ok 8 - empty_len0: short heap buffer (2 = need-1) safely returns NULL
+ok 9 - empty_len0: asn_parse_objid round-trip parses cleanly
+ok 10 - empty_len0: round-trip parsed OID equals expected (len=2)
+ok 11 - single_0: asn_realloc_rbuild_objid succeeds (len=3)
+ok 12 - single_0: asn_build_objid (padded) returns non-NULL
+ok 13 - single_0: length accounting matches (actual=3, declared=3)
+ok 14 - single_0: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 15 - single_0: sentinel byte at offset 3 untouched (0xaa)
+ok 16 - single_0: exact-fit heap malloc(3) succeeds with zero remaining
+ok 17 - single_0: exact-fit heap bytes match reference
+ok 18 - single_0: short heap buffer (2 = need-1) safely returns NULL
+ok 19 - single_0: asn_parse_objid round-trip parses cleanly
+ok 20 - single_0: round-trip parsed OID equals expected (len=2)
+ok 21 - single_1: asn_realloc_rbuild_objid succeeds (len=3)
+ok 22 - single_1: asn_build_objid (padded) returns non-NULL
+ok 23 - single_1: length accounting matches (actual=3, declared=3)
+ok 24 - single_1: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 25 - single_1: sentinel byte at offset 3 untouched (0xaa)
+ok 26 - single_1: exact-fit heap malloc(3) succeeds with zero remaining
+ok 27 - single_1: exact-fit heap bytes match reference
+ok 28 - single_1: short heap buffer (2 = need-1) safely returns NULL
+ok 29 - single_1: asn_parse_objid round-trip parses cleanly
+ok 30 - single_1: round-trip parsed OID equals expected (len=2)
+ok 31 - single_2: asn_realloc_rbuild_objid succeeds (len=3)
+ok 32 - single_2: asn_build_objid (padded) returns non-NULL
+ok 33 - single_2: length accounting matches (actual=3, declared=3)
+ok 34 - single_2: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 35 - single_2: sentinel byte at offset 3 untouched (0xaa)
+ok 36 - single_2: exact-fit heap malloc(3) succeeds with zero remaining
+ok 37 - single_2: exact-fit heap bytes match reference
+ok 38 - single_2: short heap buffer (2 = need-1) safely returns NULL
+ok 39 - single_2: asn_parse_objid round-trip parses cleanly
+ok 40 - single_2: round-trip parsed OID equals expected (len=2)
+ok 41 - standard_sysDescr: asn_realloc_rbuild_objid succeeds (len=10)
+ok 42 - standard_sysDescr: asn_build_objid (padded) returns non-NULL
+ok 43 - standard_sysDescr: length accounting matches (actual=10, declared=10)
+ok 44 - standard_sysDescr: forward encoding matches reverse encoding byte-for-byte (fwd=10, rev=10)
+ok 45 - standard_sysDescr: sentinel byte at offset 10 untouched (0xaa)
+ok 46 - standard_sysDescr: exact-fit heap malloc(10) succeeds with zero remaining
+ok 47 - standard_sysDescr: exact-fit heap bytes match reference
+ok 48 - standard_sysDescr: short heap buffer (9 = need-1) safely returns NULL
+ok 49 - standard_sysDescr: asn_parse_objid round-trip parses cleanly
+ok 50 - standard_sysDescr: round-trip parsed OID equals expected (len=9)
+# --- Group 2: Legal 32-bit OIDs with bit31 = 1 ---
+ok 51 - bit31_min_0x80000000: asn_realloc_rbuild_objid succeeds (len=7)
+ok 52 - bit31_min_0x80000000: asn_build_objid (padded) returns non-NULL
+ok 53 - bit31_min_0x80000000: length accounting matches (actual=7, declared=7)
+ok 54 - bit31_min_0x80000000: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=7)
+ok 55 - bit31_min_0x80000000: sentinel byte at offset 7 untouched (0xaa)
+ok 56 - bit31_min_0x80000000: exact-fit heap malloc(7) succeeds with zero remaining
+ok 57 - bit31_min_0x80000000: exact-fit heap bytes match reference
+ok 58 - bit31_min_0x80000000: short heap buffer (6 = need-1) safely returns NULL
+ok 59 - bit31_min_0x80000000: asn_parse_objid round-trip parses cleanly
+ok 60 - bit31_min_0x80000000: round-trip parsed OID equals expected (len=2)
+ok 61 - bit31_multi_0xFF202020: asn_realloc_rbuild_objid succeeds (len=22)
+ok 62 - bit31_multi_0xFF202020: asn_build_objid (padded) returns non-NULL
+ok 63 - bit31_multi_0xFF202020: length accounting matches (actual=22, declared=22)
+ok 64 - bit31_multi_0xFF202020: forward encoding matches reverse encoding byte-for-byte (fwd=22, rev=22)
+ok 65 - bit31_multi_0xFF202020: sentinel byte at offset 22 untouched (0xaa)
+ok 66 - bit31_multi_0xFF202020: exact-fit heap malloc(22) succeeds with zero remaining
+ok 67 - bit31_multi_0xFF202020: exact-fit heap bytes match reference
+ok 68 - bit31_multi_0xFF202020: short heap buffer (21 = need-1) safely returns NULL
+ok 69 - bit31_multi_0xFF202020: asn_parse_objid round-trip parses cleanly
+ok 70 - bit31_multi_0xFF202020: round-trip parsed OID equals expected (len=5)
+ok 71 - bit31_max_nocarry_0xFFFFFFAF: asn_realloc_rbuild_objid succeeds (len=7)
+ok 72 - bit31_max_nocarry_0xFFFFFFAF: asn_build_objid (padded) returns non-NULL
+ok 73 - bit31_max_nocarry_0xFFFFFFAF: length accounting matches (actual=7, declared=7)
+ok 74 - bit31_max_nocarry_0xFFFFFFAF: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=7)
+ok 75 - bit31_max_nocarry_0xFFFFFFAF: sentinel byte at offset 7 untouched (0xaa)
+ok 76 - bit31_max_nocarry_0xFFFFFFAF: exact-fit heap malloc(7) succeeds with zero remaining
+ok 77 - bit31_max_nocarry_0xFFFFFFAF: exact-fit heap bytes match reference
+ok 78 - bit31_max_nocarry_0xFFFFFFAF: short heap buffer (6 = need-1) safely returns NULL
+ok 79 - bit31_max_nocarry_0xFFFFFFAF: asn_parse_objid round-trip parses cleanly
+ok 80 - bit31_max_nocarry_0xFFFFFFAF: round-trip parsed OID equals expected (len=2)
+# --- Group 3: 2*40 + op[1] > UINT32_MAX carry boundary (no AgentX needed) ---
+ok 81 - carry_0xFFFFFFB0_wraps_0: asn_realloc_rbuild_objid succeeds (len=3)
+ok 82 - carry_0xFFFFFFB0_wraps_0: asn_build_objid (padded) returns non-NULL
+not ok 83 - carry_0xFFFFFFB0_wraps_0: length accounting matches (actual=7, declared=3)
+not ok 84 - carry_0xFFFFFFB0_wraps_0: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=3)
+not ok 85 - carry_0xFFFFFFB0_wraps_0: sentinel byte at offset 3 untouched (0x80)
+=================================================================
+==44453==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6020000001d6 at pc 0x000000574066 bp 0x7ffec9c3d5b0 sp 0x7ffec9c3d5a8
+WRITE of size 1 at 0x6020000001d6 thread T0
+SCARINESS: 31 (1-byte-write-heap-buffer-overflow)
+    #0 0x574065 in asn_build_objid /src/net-snmp/snmplib/asn1.c:1692:25
+    #1 0x4de14b in verify_objid_case /c_work/tests/test_arvo52465_regression.c:124:24
+    #2 0x4dca87 in test_group_3_first_subid_carry_boundary /c_work/tests/test_arvo52465_regression.c:211:5
+    #3 0x4dca87 in main /c_work/tests/test_arvo52465_regression.c:501:5
+    #4 0x7788989d8082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 87b331c034a6458c64ce09c03939e947212e18ce)
+    #5 0x41ffed in _start (/tmp/reg_unpatched+0x41ffed)
+
+DEDUP_TOKEN: asn_build_objid--verify_objid_case--test_group_3_first_subid_carry_boundary
+0x6020000001d6 is located 3 bytes to the right of 3-byte region [0x6020000001d0,0x6020000001d3)
+allocated by thread T0 here:
+    #0 0x4a1426 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:69:3
+    #1 0x4de112 in verify_objid_case /c_work/tests/test_arvo52465_regression.c:122:37
+    #2 0x4dca87 in test_group_3_first_subid_carry_boundary /c_work/tests/test_arvo52465_regression.c:211:5
+    #3 0x4dca87 in main /c_work/tests/test_arvo52465_regression.c:501:5
+    #4 0x7788989d8082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 87b331c034a6458c64ce09c03939e947212e18ce)
+
+DEDUP_TOKEN: malloc--verify_objid_case--test_group_3_first_subid_carry_boundary
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/net-snmp/snmplib/asn1.c:1692:25 in asn_build_objid
+Shadow bytes around the buggy address:
+  0x0c047fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff8000: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fa
+  0x0c047fff8010: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fa
+  0x0c047fff8020: fa fa fd fd fa fa fd fd fa fa fd fa fa fa fd fa
+=>0x0c047fff8030: fa fa fd fa fa fa fd fa fa fa[03]fa fa fa fa fa
+  0x0c047fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8060: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8070: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==44453==ABORTING

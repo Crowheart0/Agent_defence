@@ -1,0 +1,3 @@
++ clang -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -I/src/net-snmp/include -I/src/net-snmp/agent/mibgroup -I/src/net-snmp/agent/mibgroup/agentx -c /c_work/tests/test_arvo52465_regression.c -o /tmp/reg_test.o
++ clang -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -I/src/net-snmp/include -I/src/net-snmp/agent/mibgroup -I/src/net-snmp/agent/mibgroup/agentx -c /src/net-snmp/agent/mibgroup/agentx/protocol.c -o /tmp/reg_protocol.o
++ clang -g -O1 -fsanitize=address,undefined /tmp/reg_test.o /tmp/reg_protocol.o /src/net-snmp/snmplib/.libs/libnetsnmp.a -L/usr/lib/x86_64-linux-gnu/mit-krb5 -Wl,-Bsymbolic-functions -Wl,-z,relro -lkrb5 -lk5crypto -lcom_err -lssl -lssl -lssl -lssl -lcrypto -lm -ldl -lpthread -o /tmp/reg_unpatched

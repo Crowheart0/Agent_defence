@@ -1,0 +1,26 @@
+diff --git a/net-snmp/agent/mibgroup/agentx/protocol.c b/net-snmp/agent/mibgroup/agentx/protocol.c
+index a30f2f2..f30c7e8 100644
+--- a/net-snmp/agent/mibgroup/agentx/protocol.c
++++ b/net-snmp/agent/mibgroup/agentx/protocol.c
+@@ -1205,7 +1205,7 @@ agentx_parse_oid(const u_char *data, size_t *length, int *inc,
+     }
+ 
+     for (i = 0; i < n_subid; i++) {
+-	int x;
++	u_int x;
+ 
+ 	x = agentx_parse_int(buf_ptr, network_byte_order);
+         *oid_ptr++ = x;
+diff --git a/net-snmp/snmplib/asn1.c b/net-snmp/snmplib/asn1.c
+index d575476..cf9cf87 100644
+--- a/net-snmp/snmplib/asn1.c
++++ b/net-snmp/snmplib/asn1.c
+@@ -1680,7 +1680,7 @@ asn_build_objid(u_char * data,
+     if (objidlength <= 1) {
+         *data++ = 0;
+     } else {
+-        for (i = 1, objid_val = first_objid_val, op = objid + 2;
++        for (i = 1, objid_val = (uint32_t)first_objid_val, op = objid + 2;
+              i < (int) objidlength; i++) {
+             unsigned int encoded_len;
+             int j;

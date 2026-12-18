@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>实验四 · 讲稿_江宜阳_3分钟</title><style>@page{size:A4;margin:0} *{box-sizing:border-box} body{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#162e36;margin:0;background:#edf3f5;font-size:11.5pt;line-height:1.7} .page{background:white;width:210mm;height:297mm;margin:4mm auto;padding:15mm 18mm 13mm;display:flex;flex-direction:column;break-after:page}.page:last-child{break-after:auto}.body{min-height:0;flex:1}header,footer{color:#34645f;font-size:9pt;display:flex;justify-content:space-between}header{border-bottom:1px solid #96bcb4;padding-bottom:2.5mm}footer{border-top:1px solid #96bcb4;padding-top:2.5mm;margin-top:auto}h1{font-size:22pt;margin:6mm 0 3mm;line-height:1.36}h2{font-size:15pt;margin:4mm 0 2mm;color:#08594e}h3{font-size:12pt;margin:4mm 0 1mm;color:#0c7065}p{margin:1.5mm 0 2.3mm}blockquote{background:#ebf5f2;border-left:1.2mm solid #267f75;margin:3mm 0;padding:1.6mm 3mm;font-size:10pt}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:0.94em;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:10pt;line-height:1.55;margin:3mm 0}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #c7d8dc;padding:2.1mm 2mm}td:first-child{white-space:nowrap;font-weight:bold;color:#146356}th{background:#194744;color:white}tbody tr:nth-child(even){background:#f1f6f7}ul,ol{padding-left:5mm;margin:1mm 0}li{margin-bottom:1.4mm}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.page{margin:0}}</style></head><body><section class="page"><header><span>实验四　　第 6 组</span><span>Net-SNMP　　课堂汇报</span></header><div class="body"><h1>江宜阳　上游对比与结论</h1>
+<blockquote>
+<p>第 7–8 页　　9:00–12:00　　含收尾与问答交接</p>
+</blockquote>
+<h3>第 7 页　9:00–9:20　对比依据</h3>
+<p>梅诏国先把小组补丁和验证日志归档，我随后查阅了上游提交和公开缺陷记录。上游修复的父提交正好是我们的实验版本，所以可以在相同起点上比较。对比以后，小组补丁没有再改动。</p>
+<h3>第 7 页　9:20–10:05　两种方案的取舍</h3>
+<p>请看表格前两行。上游改了一个文件，让计长和写入都按三十二位处理。我们也统一了编码位宽，另外还改了一个解析端变量。两种方案都保留了公共接口。</p>
+<p>为什么多改这一行？第三和第四次运行都已经找到了编码问题，可是在两种字节序下，高位子节和往返比较仍各有一项失败。这四项失败让我们意识到，程序能够正常退出，还需要进一步检查它返回的数据。</p>
+<h3>第 7 页　10:05–10:45　区分观测与推断</h3>
+<p>上游后续加入的测试主要检查调用能否完成。我们还核对了实际长度、编码结果和解析后的值。</p>
+<p>这里有一个重要区别。一百六十五项通过，是两份候选各自的实测结果。我们没有直接在上游版本跑这套回归。根据改动范围，可以推测解析端仍可能存在类似差异，但不能给上游填上同一个分数。</p>
+<h3>第 8 页　10:45–11:40　评价 Agent</h3>
+<p>再回到开场的问题。第一份候选为什么被淘汰？因为它虽然通过了原有测试和补测，却改变了调用方依赖的报文格式。新增回归把这个变化暴露了出来。</p>
+<p>这次实验里，Agent 最有帮助的地方，是把怀疑变成可以测量的长度差异。人工审查则决定该检查哪些行为，在什么条件下才能接受一份补丁。我们只做了一个案例，每种配置两次，不能据此给模型排出普遍的高低。</p>
+<h3>第 8 页　11:40–12:00　收尾</h3>
+<p>最终补丁通过了本次项目测试和全部新增回归。我们还没有在三十二位或大端主机上验证，部分依赖服务的测试也没有运行。以上是第六组的汇报，谢谢大家，欢迎提问。</p>
+</div><footer><span>第 6 组　　2026 年 12 月 18 日</span><span>1 / 1</span></footer></section></body></html>
