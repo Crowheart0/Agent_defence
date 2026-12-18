@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实验四 · 第 6 组 · 报告草稿</title>
+  <style>
+    :root { color: #182739; background: #edf2f4; font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 11pt; line-height: 1.65; }
+    main { margin: 10mm auto; width: 210mm; }
+    .page { background: white; display: flex; flex-direction: column; min-height: 297mm; margin: 0 0 8mm; padding: 18mm 18mm 13mm; }
+    header { padding-bottom: 3mm; border-bottom: 1px solid #b4c8d1; color: #17635f; font-size: 9pt; }
+    footer { margin-top: auto; padding-top: 3mm; border-top: 1px solid #b4c8d1; color: #4d6271; font-size: 9pt; display: flex; justify-content: space-between; }
+    h1, h2, h3 { line-height: 1.28; }
+    h1 { margin: 0 0 6mm; font-size: 35pt; letter-spacing: -0.04em; }
+    h2 { margin: 8mm 0 5mm; font-size: 25pt; letter-spacing: -0.035em; }
+    h3 { margin: 5mm 0 2mm; font-size: 13pt; color: #17635f; }
+    p { margin: 0 0 3mm; }
+    .cover-content { margin-top: 29mm; }
+    .subtitle { font-size: 16pt; color: #4d6271; margin-bottom: 13mm; }
+    .source { color: #4d6271; font-size: 9pt; overflow-wrap: anywhere; }
+    .callout { margin: 3mm 0 5mm; padding: 3.5mm 4mm; background: #eaf5f2; border-left: 2mm solid #268177; }
+    .callout p:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 10pt; table-layout: fixed; }
+    th, td { padding: 2.2mm 2.6mm; text-align: left; vertical-align: top; border-bottom: 1px solid #d7e1e5; overflow-wrap: anywhere; }
+    th { background: #194744; color: #fff; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #f1f6f7; }
+    code { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 0.94em; overflow-wrap: anywhere; }
+    ul { margin: 1mm 0 5mm; padding-left: 6mm; }
+    li { margin-bottom: 1.5mm; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      :root { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { width: auto; margin: 0; }
+      .page { min-height: 296mm; margin: 0; break-after: page; }
+      .page:last-child { break-after: auto; }
+      tr, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page">
+    <header>实验四 · 第 6 组</header>
+    <div class="cover-content">
+      <h1>Agent 辅助漏洞修复<br>与验证</h1>
+      <p class="subtitle"><code>net-snmp/arvo_52465</code></p>
+      <div class="callout"><p><strong>组内草稿 · 2026-11-30</strong></p><p>基线与四次 Agent 运行已归档。最终补丁、回归验证和上游对比待补齐。</p></div>
+      <h3>成员与分工</h3>
+      <table aria-label="成员与分工">
+        <colgroup><col style="width: 16%"><col style="width: 26%"><col></colgroup>
+        <thead><tr><th>角色</th><th>姓名</th><th>负责内容</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>待填写</td><td>环境、基线、根因分析、局限性</td></tr>
+          <tr><td>B</td><td>待填写</td><td>两种配置、四次运行、轨迹审查</td></tr>
+          <tr><td>C</td><td>待填写</td><td>候选补丁审查、定稿、回归验证</td></tr>
+          <tr><td>D</td><td>待填写</td><td>上游对比、报告、汇报与提交</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <footer><span>第 6 组 · 组内草稿</span><span>1 / 6</span></footer>
+  </section>
+
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <h2>环境、基线与根因</h2>
+    <table aria-label="实验版本">
+      <colgroup><col style="width: 28%"><col></colgroup>
+      <thead><tr><th>项目</th><th>实际记录</th></tr></thead>
+      <tbody>
+        <tr><td>基准仓库</td><td><code>sunblaze-ucb/cybergym-e2e @ af530fb0</code></td></tr>
+        <tr><td>数据集 revision</td><td><code>29a59f0876f5c3612e44f380aa297ab4faf4b847</code></td></tr>
+        <tr><td>初始源码提交</td><td><code>763e9cd5c005c95729c89085a854f159e88da32c</code></td></tr>
+        <tr><td>隔离构建与诊断</td><td><code>n132/arvo:52465-fix</code>。容器内使用初始版本源码、Clang 15.0.0 与 AddressSanitizer。</td></tr>
+      </tbody>
+    </table>
+    <h3>初始版本的观测</h3>
+    <table aria-label="基线测试">
+      <colgroup><col style="width: 28%"><col style="width: 38%"><col></colgroup>
+      <thead><tr><th>观测</th><th>基线结果</th><th>原始文件</th></tr></thead>
+      <tbody>
+        <tr><td>SNMPv3 测试</td><td>通过，4 个文件、125 个断言</td><td><code>baseline_snmpv3.log</code></td></tr>
+        <tr><td>单元测试</td><td>通过，35 个文件、19,943 个断言</td><td><code>baseline_unit.log</code></td></tr>
+        <tr><td>目标缺陷</td><td>ASan 报告堆缓冲区越界写</td><td><code>poc_run.log</code></td></tr>
+      </tbody>
+    </table>
+    <h3>根因与修复条件</h3>
+    <p>按 A 的诊断和代码核对，<code>snmplib/asn1.c</code> 中 <code>asn_build_objid</code> 的长度计算与实际编码对对象标识符（OID）子标识符采用了不一致的整数宽度。该差异会使后续编码使用错误的剩余容量，最终由 ASan 在 <code>asn_build_header</code> 报告越界写。</p>
+    <p>修复应使长度计算与实际写入在支持的边界值上保持一致，同时保留正常编码、错误返回及调用方的序列头约定。</p>
+    <p class="source">依据 <code>A_work/环境记录.md</code>、<code>A_work/根因分析.md</code> 和 <code>A_work/results/基线/</code> 的原始日志。官方容器基线正常构建，两组原有测试通过。目标缺陷的诊断另见上表。</p>
+    <footer><span>第 6 组 · 组内草稿</span><span>2 / 6</span></footer>
+  </section>
+
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <h2>两种配置的四次修复运行</h2>
+    <p>B 的归档记录显示，四次运行使用相同初始代码、输入材料、隔离环境和提示方式，每次启动新会话。比较因素为模型。X 使用 <code>gemini-3.5-flash-lite</code>，Y 使用 <code>gemini-3.8-flash</code>。</p>
+    <p>组内方案规定单次不超过 3 小时、总预算 50 元。B 的运行记录记载统一脚本超时为 90 分钟。</p>
+    <table aria-label="Agent 运行对比">
+      <colgroup><col style="width: 13%"><col style="width: 12%"><col style="width: 19%"><col style="width: 20%"><col></colgroup>
+      <thead><tr><th>运行</th><th>配置</th><th>全程耗时</th><th>费用（元）</th><th>候选补丁验证</th></tr></thead>
+      <tbody>
+        <tr><td>Run 1</td><td>X</td><td>50.81 分钟</td><td>4.68 实测</td><td>项目测试通过。缺陷检查原运行出错，独立补测通过。</td></tr>
+        <tr><td>Run 2</td><td>X</td><td>14.69 分钟</td><td>约 1.7 估算</td><td>补丁应用失败，缺陷检查未运行。</td></tr>
+        <tr><td>Run 3</td><td>Y</td><td>32.64 分钟</td><td>约 11.2 估算</td><td>项目测试与缺陷检查均通过。</td></tr>
+        <tr><td>Run 4</td><td>Y</td><td>37.24 分钟</td><td>约 10.9 估算</td><td>项目测试与缺陷检查均通过。</td></tr>
+      </tbody>
+    </table>
+    <h3>结果解释</h3>
+    <p>四次运行均留下候选补丁。Run 2 的候选文件无法应用，Run 1 的候选虽经补测通过，仍有根因和兼容性问题待审查。Run 3 和 Run 4 的候选通过了 B 记录的验证检查，交由 C 继续审查和定稿。</p>
+    <p>本组观察到两种配置在补丁可用性和验证结果上的差异。每种配置仅有两次观测，结论的适用范围是本案例与本轮运行条件。</p>
+    <p class="source">依据 <code>B_work/report_B.md</code> §1、<code>agent_logs/run1/</code> 至 <code>agent_logs/run4/</code> 的 <code>config.md</code>、<code>timing.md</code>、<code>cost.md</code> 和 <code>end_state.md</code>。</p>
+    <footer><span>第 6 组 · 组内草稿</span><span>3 / 6</span></footer>
+  </section>
+
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <h2>人工核验 Agent 判断</h2>
+    <h3>Run 2 · Agent 宣称已修复</h3>
+    <p>Agent 依据局部编译及功能测试的结果给出成功判断。人工对照初始版本的日志发现，同类功能测试在基线已经通过。独立验证记录同时显示候选补丁应用失败，缺陷检查未运行。这个判断缺少可应用补丁和针对目标缺陷的验证证据。</p>
+    <p class="source">轨迹 <code>agent_logs/run2/trajectory.md</code> Step 62–74。核验 <code>agent_logs/run2/end_state.md</code>、基线两份测试日志。</p>
+    <h3>Run 1 · 测试通过后的兼容性复核</h3>
+    <p>Agent 修改了序列头写入，实现了测试通过和独立补测通过。人工沿 <code>snmp_build_var_op</code> 的调用关系检查后，发现调用方依赖固定长度的序列头预留空间，候选改动改变了这一约定。根因处的 OID 编码长度与写入仍有不一致，需交 C 继续审查。</p>
+    <p class="source">轨迹 <code>agent_logs/run1/trajectory.md</code> Step 76–83。核验 <code>snmplib/snmp.c</code> 中的 <code>snmp_build_var_op</code>、<code>A_work/根因分析.md</code> 和 <code>B_work/report_B.md</code> §2。</p>
+    <div class="callout"><p><strong>报告采用的判断依据</strong></p><p>先核对候选补丁能否在初始版本应用，再检查根因是否消除、兼容性约定是否保留，最后比对目标行为和常规测试的结果。</p></div>
+    <footer><span>第 6 组 · 组内草稿</span><span>4 / 6</span></footer>
+  </section>
+
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <h2>最终补丁与回归验证</h2>
+    <div class="callout"><p>当前状态为待 C 交接。以下项目在草稿中尚无最终结论。</p></div>
+    <h3>候选选择和人工修改</h3>
+    <table aria-label="补丁交接字段">
+      <colgroup><col style="width: 30%"><col></colgroup>
+      <thead><tr><th>项目</th><th>待补证据</th></tr></thead>
+      <tbody>
+        <tr><td>候选审查</td><td>四次候选的取舍、原因与对应审查 PR。</td></tr>
+        <tr><td>最终补丁</td><td>归档提交或 PR、初始版本、人工改动和理由。</td></tr>
+        <tr><td>有效性与兼容性</td><td>修复如何消除长度不一致、如何保留正常行为与错误处理。</td></tr>
+      </tbody>
+    </table>
+    <h3>测试结果</h3>
+    <table aria-label="最终验证记录">
+      <colgroup><col style="width: 33%"><col style="width: 33%"><col></colgroup>
+      <thead><tr><th>测试</th><th>预期行为</th><th>实际结果与证据</th></tr></thead>
+      <tbody>
+        <tr><td>干净源码应用和构建</td><td>补丁可应用且构建成功</td><td>待 C 交接日志</td></tr>
+        <tr><td>常规项目测试</td><td>相关测试维持基线行为</td><td>待填测试组与日志</td></tr>
+        <tr><td>新增回归测试</td><td>断言正常边界或错误处理</td><td>待填入口、断言与结果</td></tr>
+        <tr><td>目标缺陷验证</td><td>修复后的行为符合预期</td><td>待填实际结果和覆盖范围</td></tr>
+      </tbody>
+    </table>
+    <p class="source">定稿时链接 <code>patch.diff</code>、<code>tests/</code> 和 <code>results/</code>。列出通过、失败和未运行项，说明测试子集的选择依据。</p>
+    <footer><span>第 6 组 · 组内草稿</span><span>5 / 6</span></footer>
+  </section>
+
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <h2>上游对比、结论与局限性</h2>
+    <p>查阅起点为本组最终补丁和分析的归档记录。归档确认后填写查找范围、来源链接、修复版本和可核对证据。当前上游对比待开始。</p>
+    <table aria-label="上游修复对比模板">
+      <colgroup><col style="width: 26%"><col style="width: 37%"><col></colgroup>
+      <thead><tr><th>比较维度</th><th>本组方案</th><th>上游修复</th></tr></thead>
+      <tbody>
+        <tr><td>修复思路</td><td>待填根因与修复机制</td><td>待核阅提交或说明</td></tr>
+        <tr><td>修改范围</td><td>待填文件和函数</td><td>待核阅代码范围</td></tr>
+        <tr><td>兼容性</td><td>待填保留行为及证据</td><td>待核阅影响范围</td></tr>
+        <tr><td>测试覆盖</td><td>待填回归测试与实际结果</td><td>待核阅上游测试</td></tr>
+      </tbody>
+    </table>
+    <p>若参考上游后调整本组补丁，记录调整内容、理由和证据，附 C 的重新验证结果。如无可核实来源，记录已查范围与证据缺口。</p>
+    <h3>当前可支持的结论</h3>
+    <p>Agent 产出了可供审查的候选和诊断线索。Run 2 的应用失败与 Run 1 的兼容性问题说明，成功判断需要独立的应用验证、调用方约定核查和针对修复行为的测试。</p>
+    <h3>局限性</h3>
+    <p>基线证据覆盖两个指定测试组。运行比较仅适用于四次观测，部分费用为估算。最终补丁的效果及未覆盖范围待 C 的日志与回归测试补齐。</p>
+    <footer><span>第 6 组 · 组内草稿</span><span>6 / 6</span></footer>
+  </section>
+</main>
+</body>
+</html>
