@@ -1,0 +1,10 @@
+mkdir testing
+mkdir testing/fulltests
+mkdir testing/fulltests/snmpv3
+Testing SCAPI API ......................... ok
+testing SCAPI hashing functions ........... ok
+Testing key management API functionality .. ok
+Testing engineID hashing and timing ....... ok
+All tests successful.
+Files=4, Tests=125,  4 wallclock secs ( 0.03 usr  0.00 sys +  0.14 cusr  0.04 csys =  0.21 CPU)
+Result: PASS

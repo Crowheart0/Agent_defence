@@ -19,3 +19,6 @@ __pycache__/
 # 本地构建产物（WSL/Docker 生成）
 out_logs/
 netsnmp-asan/
+
+# 归档：旧审阅稿与临时构建文件（不入库、不进入提交包）
+D_work/_archive/

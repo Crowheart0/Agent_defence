@@ -1,0 +1,2 @@
+patching file net-snmp/agent/mibgroup/agentx/protocol.c
+patching file net-snmp/snmplib/asn1.c

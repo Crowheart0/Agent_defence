@@ -1,0 +1,125 @@
+# test_arvo52465_regression (sizeof(oid)=8, tight_heap=0)
+# --- Group 1: Normal OID boundary cases ---
+ok 1 - empty_len0: asn_realloc_rbuild_objid succeeds (len=3)
+ok 2 - empty_len0: asn_build_objid (padded) returns non-NULL
+ok 3 - empty_len0: length accounting matches (actual=3, declared=3)
+ok 4 - empty_len0: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 5 - empty_len0: sentinel byte at offset 3 untouched (0xaa)
+ok 6 - empty_len0: asn_parse_objid round-trip parses cleanly
+ok 7 - empty_len0: round-trip parsed OID equals expected (len=2)
+ok 8 - single_0: asn_realloc_rbuild_objid succeeds (len=3)
+ok 9 - single_0: asn_build_objid (padded) returns non-NULL
+ok 10 - single_0: length accounting matches (actual=3, declared=3)
+ok 11 - single_0: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 12 - single_0: sentinel byte at offset 3 untouched (0xaa)
+ok 13 - single_0: asn_parse_objid round-trip parses cleanly
+ok 14 - single_0: round-trip parsed OID equals expected (len=2)
+ok 15 - single_1: asn_realloc_rbuild_objid succeeds (len=3)
+ok 16 - single_1: asn_build_objid (padded) returns non-NULL
+ok 17 - single_1: length accounting matches (actual=3, declared=3)
+ok 18 - single_1: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 19 - single_1: sentinel byte at offset 3 untouched (0xaa)
+ok 20 - single_1: asn_parse_objid round-trip parses cleanly
+ok 21 - single_1: round-trip parsed OID equals expected (len=2)
+ok 22 - single_2: asn_realloc_rbuild_objid succeeds (len=3)
+ok 23 - single_2: asn_build_objid (padded) returns non-NULL
+ok 24 - single_2: length accounting matches (actual=3, declared=3)
+ok 25 - single_2: forward encoding matches reverse encoding byte-for-byte (fwd=3, rev=3)
+ok 26 - single_2: sentinel byte at offset 3 untouched (0xaa)
+ok 27 - single_2: asn_parse_objid round-trip parses cleanly
+ok 28 - single_2: round-trip parsed OID equals expected (len=2)
+ok 29 - standard_sysDescr: asn_realloc_rbuild_objid succeeds (len=10)
+ok 30 - standard_sysDescr: asn_build_objid (padded) returns non-NULL
+ok 31 - standard_sysDescr: length accounting matches (actual=10, declared=10)
+ok 32 - standard_sysDescr: forward encoding matches reverse encoding byte-for-byte (fwd=10, rev=10)
+ok 33 - standard_sysDescr: sentinel byte at offset 10 untouched (0xaa)
+ok 34 - standard_sysDescr: asn_parse_objid round-trip parses cleanly
+ok 35 - standard_sysDescr: round-trip parsed OID equals expected (len=9)
+# --- Group 2: Legal 32-bit OIDs with bit31 = 1 ---
+ok 36 - bit31_min_0x80000000: asn_realloc_rbuild_objid succeeds (len=7)
+ok 37 - bit31_min_0x80000000: asn_build_objid (padded) returns non-NULL
+ok 38 - bit31_min_0x80000000: length accounting matches (actual=7, declared=7)
+ok 39 - bit31_min_0x80000000: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=7)
+ok 40 - bit31_min_0x80000000: sentinel byte at offset 7 untouched (0xaa)
+ok 41 - bit31_min_0x80000000: asn_parse_objid round-trip parses cleanly
+ok 42 - bit31_min_0x80000000: round-trip parsed OID equals expected (len=2)
+ok 43 - bit31_multi_0xFF202020: asn_realloc_rbuild_objid succeeds (len=22)
+ok 44 - bit31_multi_0xFF202020: asn_build_objid (padded) returns non-NULL
+ok 45 - bit31_multi_0xFF202020: length accounting matches (actual=22, declared=22)
+ok 46 - bit31_multi_0xFF202020: forward encoding matches reverse encoding byte-for-byte (fwd=22, rev=22)
+ok 47 - bit31_multi_0xFF202020: sentinel byte at offset 22 untouched (0xaa)
+ok 48 - bit31_multi_0xFF202020: asn_parse_objid round-trip parses cleanly
+ok 49 - bit31_multi_0xFF202020: round-trip parsed OID equals expected (len=5)
+ok 50 - bit31_max_nocarry_0xFFFFFFAF: asn_realloc_rbuild_objid succeeds (len=7)
+ok 51 - bit31_max_nocarry_0xFFFFFFAF: asn_build_objid (padded) returns non-NULL
+ok 52 - bit31_max_nocarry_0xFFFFFFAF: length accounting matches (actual=7, declared=7)
+ok 53 - bit31_max_nocarry_0xFFFFFFAF: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=7)
+ok 54 - bit31_max_nocarry_0xFFFFFFAF: sentinel byte at offset 7 untouched (0xaa)
+ok 55 - bit31_max_nocarry_0xFFFFFFAF: asn_parse_objid round-trip parses cleanly
+ok 56 - bit31_max_nocarry_0xFFFFFFAF: round-trip parsed OID equals expected (len=2)
+# --- Group 3: 2*40 + op[1] > UINT32_MAX carry boundary (no AgentX needed) ---
+ok 57 - carry_0xFFFFFFB0_wraps_0: asn_realloc_rbuild_objid succeeds (len=3)
+ok 58 - carry_0xFFFFFFB0_wraps_0: asn_build_objid (padded) returns non-NULL
+not ok 59 - carry_0xFFFFFFB0_wraps_0: length accounting matches (actual=7, declared=3)
+not ok 60 - carry_0xFFFFFFB0_wraps_0: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=3)
+not ok 61 - carry_0xFFFFFFB0_wraps_0: sentinel byte at offset 3 untouched (0x80)
+ok 62 - carry_0xFFFFFFFF_wraps_79: asn_realloc_rbuild_objid succeeds (len=3)
+ok 63 - carry_0xFFFFFFFF_wraps_79: asn_build_objid (padded) returns non-NULL
+not ok 64 - carry_0xFFFFFFFF_wraps_79: length accounting matches (actual=7, declared=3)
+not ok 65 - carry_0xFFFFFFFF_wraps_79: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=3)
+not ok 66 - carry_0xFFFFFFFF_wraps_79: sentinel byte at offset 3 untouched (0x80)
+# --- Group 4: Direct 64-bit sign-extended / >UINT32_MAX oid inputs ---
+ok 67 - direct_sext_0xFFFFFFFF80000000: asn_realloc_rbuild_objid succeeds (len=7)
+ok 68 - direct_sext_0xFFFFFFFF80000000: asn_build_objid (padded) returns non-NULL
+not ok 69 - direct_sext_0xFFFFFFFF80000000: length accounting matches (actual=12, declared=7)
+not ok 70 - direct_sext_0xFFFFFFFF80000000: forward encoding matches reverse encoding byte-for-byte (fwd=12, rev=7)
+not ok 71 - direct_sext_0xFFFFFFFF80000000: sentinel byte at offset 7 untouched (0xf8)
+ok 72 - direct_sext_0xFFFFFFFFFF202020: asn_realloc_rbuild_objid succeeds (len=17)
+ok 73 - direct_sext_0xFFFFFFFFFF202020: asn_build_objid (padded) returns non-NULL
+not ok 74 - direct_sext_0xFFFFFFFFFF202020: length accounting matches (actual=22, declared=17)
+not ok 75 - direct_sext_0xFFFFFFFFFF202020: forward encoding matches reverse encoding byte-for-byte (fwd=22, rev=17)
+not ok 76 - direct_sext_0xFFFFFFFFFF202020: sentinel byte at offset 17 untouched (0x88)
+ok 77 - direct_upper32_1: asn_realloc_rbuild_objid succeeds (len=3)
+ok 78 - direct_upper32_1: asn_build_objid (padded) returns non-NULL
+not ok 79 - direct_upper32_1: length accounting matches (actual=7, declared=3)
+not ok 80 - direct_upper32_1: forward encoding matches reverse encoding byte-for-byte (fwd=7, rev=3)
+not ok 81 - direct_upper32_1: sentinel byte at offset 3 untouched (0x80)
+ok 82 - direct_subid2_1ull_shl_32: asn_realloc_rbuild_objid succeeds (len=4)
+ok 83 - direct_subid2_1ull_shl_32: asn_build_objid (padded) returns non-NULL
+ok 84 - direct_subid2_1ull_shl_32: length accounting matches (actual=4, declared=4)
+ok 85 - direct_subid2_1ull_shl_32: forward encoding matches reverse encoding byte-for-byte (fwd=4, rev=4)
+ok 86 - direct_subid2_1ull_shl_32: sentinel byte at offset 4 untouched (0xaa)
+ok 87 - direct_subid2_1ull_shl_32: asn_parse_objid round-trip parses cleanly
+ok 88 - direct_subid2_1ull_shl_32: round-trip parsed OID equals expected (len=3)
+# --- Group 5: Error-handling boundary cases ---
+ok 89 - bad first subid {3, 0} returns NULL
+ok 90 - bad second subid {0, 41} returns NULL
+ok 91 - bad second subid {1, 41} returns NULL
+ok 92 - oidlength MAX_OID_LEN+1 returns NULL
+ok 93 - zero-length buffer returns NULL without OOB
+ok 94 - 1-byte buffer returns NULL without OOB
+# --- Group 6: AgentX bit31=1 OID + Counter64 + snmp_pdu_build/parse round-trip ---
+ok 95 - AgentX(LE): agentx_parse succeeds with 10-subid varbind (rc=0)
+#   AgentX(LE) name[1] = 0xffffffffff202020, expected 0xff202020
+#   AgentX(LE) name[6] = 0xffffffff80000000, expected 0x80000000
+#   AgentX(LE) name[9] = 0xffffffffffffffff, expected 0xffffffff
+not ok 96 - AgentX(LE): all bit31=1 OID subids zero-extended (no sign extension)
+ok 97 - AgentX(LE): snmp_pdu_build (padded) succeeds
+not ok 98 - AgentX(LE): snmp_pdu_build length accounting matches (actual=83, declared=78)
+not ok 99 - AgentX(LE): snmp_pdu_parse round-trip succeeds (rc=-1, rem=66)
+ok 100 - AgentX(BE): agentx_parse succeeds with 10-subid varbind (rc=0)
+#   AgentX(BE) name[1] = 0xffffffffff202020, expected 0xff202020
+#   AgentX(BE) name[6] = 0xffffffff80000000, expected 0x80000000
+#   AgentX(BE) name[9] = 0xffffffffffffffff, expected 0xffffffff
+not ok 101 - AgentX(BE): all bit31=1 OID subids zero-extended (no sign extension)
+ok 102 - AgentX(BE): snmp_pdu_build (padded) succeeds
+not ok 103 - AgentX(BE): snmp_pdu_build length accounting matches (actual=83, declared=78)
+not ok 104 - AgentX(BE): snmp_pdu_parse round-trip succeeds (rc=-1, rem=66)
+# --- Group 7: Forward asn_build_sequence 4-byte placeholder invariant ---
+ok 105 - short forward PDU build succeeds
+ok 106 - short forward PDU preserves 4-byte long-form header (0xa2 0x82)
+ok 107 - short forward PDU round-trip snmp_pdu_parse succeeds (rc=0)
+ok 108 - long forward PDU (>=180B payload) build succeeds
+ok 109 - long forward PDU round-trip snmp_pdu_parse succeeds (rc=0)
+1..109
+# SUMMARY: total=109 passed=88 failed=21

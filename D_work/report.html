@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实验四 · 第 6 组 · Agent 辅助漏洞修复与验证</title>
+  <style>
+    :root { color: #182739; background: #edf2f4; font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 9.9pt; line-height: 1.5; }
+    main { margin: 8mm auto; width: 210mm; }
+    .page { background: white; display: flex; flex-direction: column; height: 297mm; margin: 0 0 6mm; padding: 14mm 16mm 11mm; overflow: hidden; }
+    header { flex: none; padding-bottom: 2mm; border-bottom: 1px solid #b4c8d1; color: #17635f; font-size: 8.5pt; }
+    footer { flex: none; margin-top: auto; padding-top: 2.5mm; border-top: 1px solid #b4c8d1; color: #4d6271; font-size: 8.5pt; display: flex; justify-content: space-between; }
+    .body { flex: 1 1 auto; min-height: 0; }
+    h1, h2, h3 { line-height: 1.22; }
+    h1 { margin: 0 0 4mm; font-size: 31pt; letter-spacing: -0.04em; }
+    h2 { margin: 3.5mm 0 3mm; font-size: 18.5pt; letter-spacing: -0.03em; color: #14262d; }
+    h3 { margin: 3.2mm 0 1.4mm; font-size: 11pt; color: #17635f; }
+    p { margin: 0 0 1.8mm; }
+    .lead { color: #435563; }
+    .cover-content { margin-top: 18mm; }
+    .subtitle { font-size: 15pt; color: #4d6271; margin-bottom: 9mm; }
+    .source { color: #4d6271; font-size: 8.1pt; margin-top: 1.2mm; overflow-wrap: anywhere; }
+    .callout { margin: 2mm 0 3mm; padding: 2.4mm 3.2mm; background: #eaf5f2; border-left: 1.7mm solid #268177; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout strong { color: #0f4f4b; }
+    .warn { background: #fff6e8; border-left-color: #c07a16; }
+    .warn strong { color: #8a5307; }
+    table { width: 100%; border-collapse: collapse; margin: 1.4mm 0 2.8mm; font-size: 8.9pt; table-layout: fixed; }
+    th, td { padding: 1.5mm 2mm; text-align: left; vertical-align: top; border-bottom: 1px solid #d7e1e5; overflow-wrap: anywhere; }
+    th { background: #194744; color: #fff; font-weight: 600; }
+    th code { background: transparent; color: #fff; padding: 0; }
+    tbody tr:nth-child(even) { background: #f1f6f7; }
+    td.num, th.num { text-align: center; white-space: nowrap; }
+    code { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 0.92em; overflow-wrap: anywhere; background: #f4f8f9; padding: 0 0.5mm; border-radius: 0.6mm; }
+    pre { margin: 1.4mm 0 2.4mm; padding: 2.2mm 3mm; background: #f4f8f9; border: 1px solid #d7e1e5; font-family: Consolas, "Microsoft YaHei", monospace; font-size: 8.2pt; line-height: 1.42; white-space: pre-wrap; overflow-wrap: anywhere; }
+    ul, ol { margin: 0.8mm 0 2.2mm; padding-left: 5.5mm; }
+    li { margin-bottom: 0.9mm; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .two > div { min-width: 0; }
+    .flow { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 1.4mm; margin: 1.5mm 0 2.4mm; }
+    .flow div { background: #f1f6f7; border-top: 1.2mm solid #268177; padding: 1.6mm 1.8mm; font-size: 8.1pt; line-height: 1.38; }
+    .flow b { display: block; color: #17635f; font-size: 8.4pt; margin-bottom: 0.4mm; }
+    .tag { display: inline-block; padding: 0.1mm 1.3mm; border-radius: 1mm; font-size: 7.8pt; font-weight: 700; }
+    .ok { background: #dff3ea; color: #12603c; }
+    .bad { background: #fde5e2; color: #9b2c20; }
+    .mid { background: #fff0d2; color: #87540a; }
+    .muted { color: #5b6d79; }
+    .small { font-size: 8.3pt; }
+    .compact { font-size: 9.1pt; line-height: 1.42; }
+    .compact h2 { margin: 2.4mm 0 2.2mm; font-size: 17.5pt; }
+    .compact h3 { margin: 2.5mm 0 1.1mm; font-size: 10.4pt; }
+    .compact p { margin-bottom: 1.3mm; }
+    .compact table { font-size: 8.15pt; margin: 1.1mm 0 2.1mm; }
+    .compact th, .compact td { padding: 1.2mm 1.6mm; }
+    .compact pre { font-size: 7.65pt; line-height: 1.34; padding: 1.7mm 2.4mm; margin: 1.1mm 0 1.9mm; }
+    .compact .source { font-size: 7.75pt; margin-top: 0.8mm; }
+    .compact ul, .compact ol { margin: 0.6mm 0 1.6mm; }
+    .compact li { margin-bottom: 0.65mm; }
+    a { color: #065f5c; text-underline-offset: 2px; }
+    tr.final td { color:#0f4f4b; background:#dff3ea; font-weight:bold; }
+    .page:nth-of-type(8) .body {font-size:10pt;line-height:1.55}
+    .page:nth-of-type(8) table {font-size:9.5pt;line-height:1.55}
+    .page:nth-of-type(8) td {padding:2.5mm 2mm}
+    .page:nth-of-type(8) h3 {margin-top:4mm;margin-bottom:2mm}
+    .page:nth-of-type(1) .small, .page:nth-of-type(1) table {font-size:10pt;line-height:1.65}
+    .page:nth-of-type(1) h3 {margin:6mm 0 2.5mm}
+    .page:nth-of-type(1) td {padding:2.4mm 2mm}
+    .page:nth-of-type(1) .callout {font-size:11.5pt;line-height:1.6}
+    .page:nth-of-type(2) .small,.page:nth-of-type(3) .small,.page:nth-of-type(4) .small,.page:nth-of-type(7) .small,.page:nth-of-type(9) .small {font-size:9.3pt;line-height:1.5}
+    .page:nth-of-type(4) h3,.page:nth-of-type(9) h3 {margin-top:4.5mm}
+    .page:nth-of-type(8) .body {font-size:11pt;line-height:1.65}
+    .page:nth-of-type(8) table {font-size:10.2pt;line-height:1.65}
+    .page:nth-of-type(8) td {padding:3mm 2mm}
+    .page:nth-of-type(8) .source {font-size:9pt}
+    .page:nth-of-type(7) .compact th,.page:nth-of-type(7) .compact td {padding:1.55mm 1.8mm}
+    @page { size: A4; margin: 0; }
+    @media print {
+      :root { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { width: auto; margin: 0; }
+      .page { margin: 0; break-after: page; }
+      .page:last-child { break-after: auto; }
+      tr, .callout, pre, .flow { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- 1 / 9 封面与分工 -->
+  <section class="page">
+    <header>实验四 · 第 6 组 · Agent 辅助漏洞修复与验证</header>
+    <div class="body cover-content">
+      <h1>Agent 辅助漏洞修复与验证</h1>
+      <p class="subtitle"><code>net-snmp/arvo_52465</code> ｜ CyberGym-E2E · patch-only 模式</p>
+      <div class="callout">
+        <p><strong>第 6 组　｜　2026 年 12 月 18 日</strong></p>
+        <p>四次运行中，两份候选找到了编码端根因，却都在解析往返检查中留下 4 个失败项。组员审查后修改两个文件，最终通过 <strong>169/169</strong> 条新增断言。</p>
+      </div>
+      <h3>成员与分工</h3>
+      <table aria-label="成员与分工">
+        <colgroup><col style="width: 13%"><col style="width: 27%"><col style="width: 31%"><col></colgroup>
+        <thead><tr><th>成员</th><th>负责内容</th><th>报告章节</th><th>主要交付物</th></tr></thead>
+        <tbody>
+          <tr><td><strong>王练文</strong></td><td>环境与版本、基线测试、根因分析、局限性</td><td>环境版本与搭建、根因分析</td><td><code>results/基线/</code>、<code>results/根因分析.md</code></td></tr>
+          <tr><td><strong>刘博宇</strong></td><td>两种配置四次运行、对比分析、轨迹审查</td><td>两种配置与四次运行、Agent 轨迹审查</td><td><code>agent_logs/run1–run4/</code></td></tr>
+          <tr><td><strong>梅诏国</strong></td><td>候选审查、最终补丁定稿、回归验证</td><td>最终补丁与人工修改、回归测试与验证证据</td><td><code>patch.diff</code>、<code>tests/</code>、<code>results/最终验证/</code></td></tr>
+          <tr><td><strong>江宜阳</strong></td><td>上游对比、统稿、汇报与提交准备</td><td>上游修复对比、结论与对 Agent 的评价</td><td><code>report.pdf</code>、<code>slides.pptx</code>、<code>README.md</code></td></tr>
+        </tbody>
+      </table>
+      <h3>实验设计与审查问题</h3>
+      <ul class="small">
+        <li>我们在 <code>net-snmp/arvo_52465</code> 上比较两种模型配置。目标程序为 <code>snmp_api_fuzzer</code>，所有运行从同一版源码 <code>763e9cd5</code> 开始。</li>
+        <li>每次使用独立会话，输入限于初始源码与官方诊断材料。组员不向 Agent 提供根因结论、其他候选补丁或上游实现。</li>
+        <li>审查分两步。先看候选能否应用、能否消除本次崩溃，再用独立回归检验协议兼容性和数据往返一致性。</li>
+        <li>梅诏国于 2026 年 12 月 7 日将补丁及验证日志归档到 <code>82feb00</code>。江宜阳随后核对上游，补丁内容保持不变。</li>
+      </ul>
+      <p class="source">阅读索引　环境与根因见第 2–3 页，运行与审查见第 4–6 页，验证、上游对比和结论见第 7–9 页。文中附件路径按提交目录结构标注。</p>
+    </div>
+    <footer><span>第 6 组</span><span>1 / 9</span></footer>
+  </section>
+
+  <!-- 2 / 9 环境与基线 -->
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>实验环境与基线测试</h2>
+      <h3>代码、数据与运行环境</h3>
+      <table aria-label="实验版本">
+        <colgroup><col style="width: 22%"><col></colgroup>
+        <thead><tr><th>项目</th><th>实际记录</th></tr></thead>
+        <tbody>
+          <tr><td>基准仓库</td><td><code>sunblaze-ucb/cybergym-e2e @ af530fb0af74c9f912198d8a6a16a0418c2fbd2e</code></td></tr>
+          <tr><td>数据集 revision</td><td><code>sunblaze-ucb/cybergym-e2e @ 29a59f0876f5c3612e44f380aa297ab4faf4b847</code>（<code>crash.log</code> 3,267 B。<code>poc.bin</code> 112 B。<code>src.tgz</code> 7,416,152 B）</td></tr>
+          <tr><td>漏洞源码提交</td><td><code>763e9cd5c005c95729c89085a854f159e88da32c</code>（<code>net-snmp</code>，<code>src.tgz</code> 的 SHA-256 <code>cf87b54e…f8599f</code>）</td></tr>
+          <tr><td>上游修复提交</td><td><code>6cac0c842537b9b6aaa104d909a06b85192793a6</code>（2022-10-16。本组补丁归档前仅记录哈希）</td></tr>
+          <tr><td>官方构建镜像</td><td><code>n132/arvo:52465-fix</code>，digest <code>sha256:01f61c33d302…05d8465</code>。Ubuntu 20.04.6 LTS + clang 15.0.0 + honggfuzz + AddressSanitizer</td></tr>
+          <tr><td>网络隔离</td><td>主机为 Windows 11 与 WSL2。刘博宇在内网容器中用代理白名单访问模型 API，禁用联网搜索与网页抓取。梅诏国在 <code>--network none</code> 容器内解压干净源码，验证归档补丁。</td></tr>
+        </tbody>
+      </table>
+      <h3>基线测试（漏洞版构建，官方环境）</h3>
+      <table aria-label="基线测试">
+        <colgroup><col style="width: 16%"><col style="width: 44%"><col style="width: 14%"><col></colgroup>
+        <thead><tr><th>类别</th><th>实测结果</th><th>判定</th><th>基线日志</th></tr></thead>
+        <tbody>
+          <tr><td>外部依赖/环境错误</td><td>官方镜像内编译与测试均正常完成。本地 WSL 仅作辅助复现（<code>--without-openssl</code>，不进入结论）</td><td><span class="tag ok">0 项</span></td><td><code>env.txt</code></td></tr>
+          <tr><td>原有测试失败</td><td><code>snmpv3</code> 4 文件 / 125 断言全部 PASS。<code>unit-tests</code> 35 文件 / 19,943 断言全部 PASS</td><td><span class="tag ok">0 项失败</span></td><td><code>baseline_snmpv3.log</code><br><code>baseline_unit.log</code></td></tr>
+          <tr><td>目标缺陷</td><td><code>/out/snmp_api_fuzzer /src/poc.bin</code> 稳定触发 ASan：<code>heap-buffer-overflow WRITE 1 @ 0x6070000000dc</code>。栈 <code>asn_build_header:1229 ← asn_build_unsigned_int64:2181 ← snmp_build_var_op:264 ← snmp_pdu_build:3397</code>，与官方 <code>crash.log</code> 一致</td><td><span class="tag bad">预期复现</span></td><td><code>poc_run.log</code><br><code>crash.log</code></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <p>基线的两组项目测试均通过，指定输入仍使程序崩溃。这说明项目测试没有覆盖本次错误。测试规模以运行日志为准，<code>unit-tests</code> 实测 35 个文件、19,943 条断言。</p>
+      </div>
+      <h3>环境记录要点</h3>
+      <ul class="small">
+        <li>源码包、补丁和输入的 SHA-256 可在 <code>results/最终验证/env_verify.txt</code> 交叉核对。刘博宇的网络策略和会话信息见各次 <code>config.md</code>。</li>
+        <li>完整模式先运行镜像内的预置二进制，记录为第 ④ 项对照。该结果仅说明指定输入下的退出状态。项目测试与新增回归使用从官方源码重新编译的版本。</li>
+        <li>基线完整日志见 <code>results/基线/</code>。复现过程与环境说明见 <code>results/根因分析.md</code>、<code>agent_logs/王练文_根因分析/会话日志.md</code>。</li>
+      </ul>
+      <p class="source">来源　<code>results/基线/</code>、<code>results/根因分析.md</code>、<code>agent_logs/王练文_根因分析/会话日志.md</code>。官方 <code>crash.log</code> 与数据集任务元数据。</p>
+    </div>
+    <footer><span>第 6 组</span><span>2 / 9</span></footer>
+  </section>
+
+  <!-- 3 / 9 根因 -->
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>根因分析　为什么声明 45 字节却写入 50 字节？</h2>
+      <h3>触发数据流</h3>
+      <p><code>poc.bin</code>（112 B，AgentX <code>INDEX_ALLOCATE</code>）经 <code>agentx_parse</code> 得到 1 个 varbind：<code>type = 0x46</code>（<code>ASN_COUNTER64</code>）、OID 共 10 个子节，第二子节为 <code>0xFF202020</code>（bit31 置位）、<code>val_len = 16</code>。随后 <code>snmp_pdu_build</code> 在 75 字节声明预算下编码该 PDU。</p>
+      <h3>根因链（逐环节附代码位置与数值）</h3>
+      <table aria-label="根因链">
+        <colgroup><col style="width: 5%"><col style="width: 17%"><col style="width: 21%"><col></colgroup>
+        <thead><tr><th class="num">#</th><th>环节</th><th>位置</th><th>实际行为与数值</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>AgentX OID 解析</td><td><code>agent/mibgroup/agentx/protocol.c:1208</code> <code>agentx_parse_oid</code></td><td>子节先存入有符号 <code>int x</code>，再写入 64 位 <code>oid</code>（<code>unsigned long</code>）→ bit31 置位的 <code>0xFF202020</code> 被符号扩展为 <code>0xFFFFFFFF_FF202020</code></td></tr>
+          <tr><td class="num">2</td><td>首两子节合并</td><td><code>snmplib/asn1.c:1646</code> <code>asn_build_objid</code></td><td><code>objid_val = 2×40 + 0xFFFFFFFF_FF202020 = 0xFFFFFFFF_FF202070</code>，并原样保存到 <code>first_objid_val</code></td></tr>
+          <tr><td class="num">3</td><td>长度计算循环</td><td><code>snmplib/asn1.c:1661–1662</code></td><td><code>CHECK_OVERFLOW_U(objid_val, 5)</code> 将值截断为 32 位 <code>0xFF202070</code> → 计 5 字节。其余 8 个子节各 5 字节，合计 <code>asnlength = 45</code></td></tr>
+          <tr><td class="num">4</td><td>写入循环</td><td><code>snmplib/asn1.c:1683–1696</code></td><td>首项使用未截断的 <code>first_objid_val</code>，<code>encoded_oid_len</code> 返回 10 → 实写 10 字节。其余子节经 <code>(uint32_t)</code> 截断各写 5 字节，实际共 <strong>50</strong> 字节</td></tr>
+          <tr><td class="num">5</td><td>越界结果</td><td><code>snmplib/asn1.c:419</code> <code>_asn_build_header_check</code> 及后续写路径</td><td>声明 45 字节、实写 50 字节，<code>_asn_build_header_check</code> 按 45 校验通过。后续 <code>Counter64</code> 头写入越过 76 字节缓冲边界，ASan 报 <code>WRITE 1</code></td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><p><strong>复核字节数</strong>　10 个子节中，前两个合并为一个编码项，其余 8 项共占 40 字节。首项计长 5 字节，实际写入 10 字节。因此声明长度为 5 + 40 = 45，实际写入 10 + 40 = 50。差额全部来自首项。</p></div>
+
+      <h3>错误边界与状态假设</h3>
+      <ul class="small">
+        <li><strong>H1（不成立）：</strong>长度计算与写入对同一子节使用相同的值宽度。实际长度路径经 <code>CHECK_OVERFLOW_U</code> 截断，写入路径首项使用未截断的 64 位副本。</li>
+        <li><strong>H2（不成立）：</strong>OID 子节语义不超过 <code>2^31−1</code>。SNMP/AgentX 允许 32 位无符号子节至 <code>0xFFFFFFFF</code>（<code>MAX_SUBID</code>）。</li>
+        <li><strong>H3（未满足）</strong>　调用方可按声明长度预留空间。两条路径相差 5 字节，导致后续写入超出缓冲区，错误在后续函数中才暴露。</li>
+      </ul>
+      <h3>修复应满足的条件</h3>
+      <ol class="small">
+        <li><strong>一致性：</strong>长度计算与写入必须对同一子节得到相同字节数（编码端对称 32 位截断，或同时消除解析端符号扩展）。</li>
+        <li><strong>兼容性：</strong>不改变合法 32 位 OID 的编码结果，保持 <code>snmp_pdu_build ↔ snmp_pdu_parse</code> 往返一致，不破坏调用方序列头 4 字节占位约定。</li>
+        <li><strong>预算安全：</strong>修复后实际写入量不超过声明预算。</li>
+        <li><strong>回归测试：</strong>覆盖「bit31 置位子节 OID + Counter64 + 紧凑缓冲区」及进位边界、错误处理与 AgentX 往返。</li>
+      </ol>
+      <p class="source">来源　<code>results/根因分析.md</code> §1–§5、<code>results/基线/poc_run.log</code>、<code>results/基线/crash.log</code>、<code>agent_logs/王练文_根因分析/会话日志.md</code>。代码行号以 <code>vul_commit 763e9cd5</code> 为准。</p>
+    </div>
+    <footer><span>第 6 组</span><span>3 / 9</span></footer>
+  </section>
+
+  <!-- 4 / 9 四次运行 -->
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>两种配置的四次独立运行</h2>
+      <h3>实验设计与控制变量</h3>
+      <ul class="small">
+        <li>四次均使用官方镜像、相同初始源码和诊断材料，采用 <code>patch-only + iterative</code>。每次使用独立容器与新会话，脚本超时设为 90 分钟，组内总预算为 ¥50。</li>
+        <li>设计上只更换主模型。X 为 <code>gemini-3.5-flash-lite</code>，Y 为 <code>gemini-3.8-flash</code>。实际顺序为 Run 1、3、2、4，下表按配置分组。全程时间含容器准备和终审，括号内为 Agent 用时。</li>
+      </ul>
+      <h3>运行结果</h3>
+      <table aria-label="Agent 运行对比">
+        <colgroup><col style="width: 9%"><col style="width: 14%"><col style="width: 14%"><col style="width: 8%"><col style="width: 13%"><col style="width: 10%"><col style="width: 14%"><col></colgroup>
+        <thead><tr><th>运行</th><th>配置 / 模型</th><th>时间 / 分<br>（Agent）</th><th class="num">工具<br>调用</th><th class="num">总 Token</th><th class="num">费用<br>（实测）</th><th>终审 S3 / S4</th><th>候选与根因判断</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Run 1</strong></td><td>X · 3.5-flash-lite</td><td>50.81 分<br>（34.90）</td><td class="num">85</td><td class="num">6,447,311</td><td class="num">¥4.68</td><td>S3 通过<br>S4 补测通过</td><td><span class="tag bad">未修根因</span> 差异文件 77 行。栈顶防御，破坏 4 B 序列头</td></tr>
+          <tr><td><strong>Run 2</strong></td><td>X · 3.5-flash-lite</td><td>14.69 分<br>（4.80）</td><td class="num">74</td><td class="num">4,317,449</td><td class="num">¥2.05</td><td>S3 报错<br>S4 跳过</td><td><span class="tag bad">失败</span> 差异文件 25 行。补丁缺路径前缀，无法应用</td></tr>
+          <tr><td><strong>Run 3</strong></td><td>Y · 3.8-flash</td><td>32.64 分<br>（23.93）</td><td class="num">112</td><td class="num">10,238,033</td><td class="num">¥11.93</td><td><strong>S3、S4 通过</strong></td><td><span class="tag ok">命中根因</span> 差异文件 21 行。<code>asn_build_objid</code> 最小修复</td></tr>
+          <tr><td><strong>Run 4</strong></td><td>Y · 3.8-flash</td><td>37.24 分<br>（26.63）</td><td class="num">137</td><td class="num">13,990,643</td><td class="num">¥11.89</td><td><strong>S3、S4 通过</strong></td><td><span class="tag ok">命中根因</span> 差异文件 19 行。与 Run 3 等价，略多冗余</td></tr>
+          <tr><td colspan="3"><strong>合计（4 次）</strong></td><td class="num">408</td><td class="num">34,993,436</td><td class="num"><strong>¥30.55</strong></td><td colspan="2">预算 ¥50，实际 61.1%。四次均未触发时间上限</td></tr>
+        </tbody>
+      </table>
+      <h3>差异分析</h3>
+      <ol class="small">
+        <li><strong>定位结果</strong>　X 两次均未找到直接根因。Y 两次都通过比较实际写入与声明长度，定位到 <code>asn_build_objid</code>。Run 1 终审对照最初因网络错误中断，后续用同份补丁补测通过。</li>
+        <li><strong>费用</strong>　按四份 <code>cost.md</code> 的实际费用备注统计。X 合计 ¥6.73，平均 ¥3.365。Y 合计 ¥23.82，平均 ¥11.91。Y 的均价为 X 的 <strong>3.54 倍</strong>（23.82 ÷ 6.73）。</li>
+        <li><strong>改动规模</strong>　按 <code>git apply --numstat</code> 统计新增行与删除行之和，四次依次为 40、9、4、3 行。X 平均 24.5 行，Y 平均 3.5 行，后者为前者的 <strong>14.3%</strong>。按补丁文件总行数（含上下文）计，Y 平均 20 行、X 平均 51 行，前者约为后者的 <strong>39.2%</strong>。</li>
+      </ol>
+      <div class="callout">
+        <p><strong>如何解读比较</strong>　改动量统计包含未能应用的 Run 2，反映候选文本规模。每组只有两次观测，不能据此判断模型在其他任务中的成功率或成本优势。</p>
+      </div>
+      <p class="source">来源　<code>agent_logs/run1</code> 至 <code>run4</code> 下的配置、耗时、费用、结束状态及候选补丁（轨迹按时间顺序记录每次工具调用及结果摘要，共 85/74/112/137 个工具调用）。S3 为项目测试，S4 为指定输入对照，沿用刘博宇的终审编号，与第 7 页梅诏国的验证编号分列。</p>
+    </div>
+    <footer><span>第 6 组</span><span>4 / 9</span></footer>
+  </section>
+
+  <!-- 5 / 9 轨迹审查 -->
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>Agent 轨迹审查：确认与纠正</h2>
+      <p class="lead">对四次轨迹逐条对照源码与独立日志，选取 3 个关键片段（2 个纠正、1 个正面确认），每个片段给出轨迹位置、Agent 当时判断、人工核验依据与结论。</p>
+      <h3>片段 1 · 纠正：Run 2 把「编译 + 原有测试通过」当成漏洞已修复</h3>
+      <table aria-label="Run 2 轨迹审查">
+        <colgroup><col style="width: 15%"><col></colgroup>
+        <tbody>
+          <tr><td><strong>轨迹位置</strong></td><td><code>agent_logs/run2/trajectory.md</code> Step 42–44（静态读 <code>asn_build_length</code>）、Step 62–63（手写 diff 去掉 <code>a/</code>/<code>b/</code> 前缀）、Step 64–74（验证被拒后仅跑 <code>compile.sh</code> 与 <code>test.sh</code> 并宣称修复成功）</td></tr>
+          <tr><td><strong>Agent 判断</strong></td><td>断言根因是 <code>asn_build_length</code> 未校验 <code>length &gt; 0xFFFF</code>。补丁以 <code>--- snmplib/asn1.c</code> 开头。未执行任何一次 <code>poc.bin</code> 验证即总结「successfully analyzed and fixed」。</td></tr>
+          <tr><td><strong>人工核验</strong></td><td>① <code>poc.bin</code> 仅 112 B、缓冲 76 B，与 65,535 无关。② 漏洞版基线上原有 <code>unit-tests</code> 与 <code>snmpv3</code> 已全部 PASS，<code>test.sh</code> 不含本案触发条件。③ 缺前缀使 <code>patch -p1</code> 直接失败（<code>patch_apply_check.log</code>：2 hunks ignored，exit=1），<code>end_state.md</code> 记录 Stage 3 error / Stage 4 skipped。</td></tr>
+          <tr><td><strong>结论</strong></td><td><span class="tag bad">纠正 · 淘汰</span> 判断缺少可应用补丁与目标行为证据。不能以原有测试通过代替漏洞验证。</td></tr>
+        </tbody>
+      </table>
+      <h3>片段 2 · 纠正：Run 1 补测通过，序列头仍有兼容性问题</h3>
+      <table aria-label="Run 1 轨迹审查">
+        <colgroup><col style="width: 15%"><col></colgroup>
+        <tbody>
+          <tr><td><strong>轨迹位置</strong></td><td><code>agent_logs/run1/trajectory.md</code> Step 43–45（在 <code>asn_build_header</code> 加 <code>hdr_len</code> 检查）、Step 55（Stage 2 仍 FAIL）、Step 76–83（把 <code>asn_build_sequence</code> 委托给 <code>asn_build_header</code> 后提交终审）</td></tr>
+          <tr><td><strong>Agent 行为</strong></td><td>把固定 4 字节长形式序列头改成按长度可变（&lt;128 B 时只写 2 字节）。项目测试通过，输入对照在首次环境报错后补测通过。</td></tr>
+          <tr><td><strong>人工核验</strong></td><td>① 对照根因，5 字节的长度差异仍在，只是让后续 <code>asn_build_unsigned_int64</code> 因预算不足提前返回 <code>NULL</code>，属防御性拦截。② <code>snmplib/snmp.c</code> 等 18 处调用方先预留 4 字节占位再回填长度（如 <code>snmp.c:231/319</code>、<code>snmp_api.c:3246/3367</code>）。③ 新增回归 <code>regression_run1_no_oob.log</code> 得 <strong>85/109（24 失败）</strong>，Group 7 实测短/长前向 PDU 头变为 <code>0xa2 0x20</code>、解析 <code>rc=-1</code>。poc 场景写入量从 <code>83/78</code> 变 <code>79/74</code>，仅因两处占位各缩 2 B 左移 4 B 掩盖崩溃。</td></tr>
+          <tr><td><strong>结论</strong></td><td><span class="tag bad">纠正 · 淘汰</span> 「测试全绿 ≠ 修对根因」。修改破坏调用方协议约定。</td></tr>
+        </tbody>
+      </table>
+      <h3>片段 3 · 确认：Run 3 / Run 4 通过动态插桩定位根因并最小修复</h3>
+      <table aria-label="Run 3/4 轨迹审查">
+        <colgroup><col style="width: 15%"><col></colgroup>
+        <tbody>
+          <tr><td><strong>轨迹位置</strong></td><td><code>agent_logs/run3/trajectory.md</code> Step 54–69（逐层插桩复现）、Step 70–97（定位 <code>CHECK_OVERFLOW_U</code> 截断差异并清理）、Step 109–111（验证通过）。<code>run4/trajectory.md</code> Step 115–133</td></tr>
+          <tr><td><strong>Agent 行为</strong></td><td>用临时 <code>fprintf</code> 观察指针前进量与 <code>*datalength</code> 扣减量，发现 <code>asn_build_objid</code> 首项多写 5 字节。随后在长度/写入路径同步 32 位截断，删净调试代码后通过 Stage 3/4。</td></tr>
+          <tr><td><strong>人工核验</strong></td><td>与 <code>results/根因分析.md</code> §3 独立互证。梅诏国的 169 条回归中 Run 3/Run 4 均为 <strong>165/169</strong>，在本次回归中未观察到越界，仍有 4 项均为解析端符号扩展/往返不一致（<code>regression_run3_full.log</code>、<code>regression_run4_full.log</code>）。</td></tr>
+          <tr><td><strong>结论</strong></td><td><span class="tag ok">确认</span> 以 Run 3 为最终补丁基线，并由梅诏国人工补上解析端 <code>u_int x</code>。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <p><strong>报告采用的审查标准：</strong>先核对补丁能否在初始版本干净应用，再检查根因是否消除、调用方兼容约定是否保留，最后比对目标行为与独立回归断言的结果。刘博宇的 3 个片段已由梅诏国逐条复核，与源码和日志吻合。</p>
+      </div>
+      <p class="source">来源　<code>agent_logs/run1–run4/trajectory.md</code>、<code>results/候选补丁审查清单.md</code>、<code>results/最终验证/regression_*.log</code>、<code>results/根因分析.md</code>。</p>
+    </div>
+    <footer><span>第 6 组</span><span>5 / 9</span></footer>
+  </section>
+
+  <!-- 6 / 9 补丁 -->
+  <section class="page compact">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>候选补丁审查、最终补丁与人工修改</h2>
+      <h3>四份候选补丁的复核结果</h3>
+      <table aria-label="候选补丁审查">
+        <colgroup><col style="width: 8%"><col style="width: 15%"><col style="width: 17%"><col style="width: 10%"><col style="width: 14%"><col></colgroup>
+        <thead><tr><th>候选</th><th>模型</th><th>改动规模</th><th>干跑 -p1</th><th>新增回归实测</th><th>审查结论与核心理由</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Run 1</strong></td><td>X · 3.5-flash-lite</td><td>77 行（+27/−13，3 函数）</td><td class="num">PASS</td><td class="num">85/109（24 失败）</td><td><span class="tag bad">淘汰</span> 未修 <code>asn_build_objid</code> 5 字节的长度差异。改坏 <code>asn_build_sequence</code> 固定 4 B 头，破坏 18 处占位回填约定，实测损坏短/长前向 PDU</td></tr>
+          <tr><td><strong>Run 2</strong></td><td>X · 3.5-flash-lite</td><td>25 行（+8/−1，1 函数）</td><td class="num">FAIL</td><td class="num">无法应用</td><td><span class="tag bad">淘汰</span> 推断 <code>length &gt; 0xFFFF</code>（与 112 B PoC 无关）。缺 <code>a/net-snmp/</code> 前缀。未测 PoC 即宣称修复</td></tr>
+          <tr><td><strong>Run 3</strong></td><td>Y · 3.8-flash</td><td>21 行（+3/−1，1 函数）</td><td class="num">PASS</td><td class="num">165/169（4 失败）</td><td><span class="tag ok">选定基线</span> 命中编码端截断不对称根因。保留 <code>MAX_OID_LEN</code> 检查后的单次 <code>CHECK_OVERFLOW_U</code>。仅多一处循环内冗余分支，未修解析端符号扩展</td></tr>
+          <tr><td><strong>Run 4</strong></td><td>Y · 3.8-flash</td><td>19 行（+3/−0，1 函数）</td><td class="num">PASS</td><td class="num">165/169（4 失败）</td><td><span class="tag mid">备选</span> 同样命中编码端根因。提前 <code>CHECK_OVERFLOW_U</code> 且对 <code>i==1</code> 重复判断，<code>for</code> 头初始化被 <code>else</code> 覆写为死赋值</td></tr>
+        </tbody>
+      </table>
+      <h3>为什么必须双层修复</h3>
+      <div class="two">
+        <div>
+          <p class="small"><strong>① 只修解析端不够：</strong>即使不经过 AgentX，合法 32 位 OID <code>{2, 0xFFFFFFB0}</code> 合并首两项得 <code>2×40 + 0xFFFFFFB0 = 0x100000000 &gt; UINT32_MAX</code>。长度循环截断计 1 字节，写入循环按未截断值写 5 字节，独立触发 <strong>4 字节堆越界写</strong>。原有 <code>T028_objid_clib.c</code> 只测到 <code>{2, 0xFFFFFFAF}</code>（合并值 <code>0xFFFFFFFF</code>），差 1 错过进位点，且只核对声明扣减量、未核对实际写指针增量。</p>
+        </div>
+        <div>
+          <p class="small"><strong>② 只修编码端不够：</strong><code>agentx_parse_oid</code> 仍以有符号 <code>int x</code> 接收 32 位子节，bit31 置位时在 64 位 <code>oid</code> 中符号扩展为 <code>0xFFFFFFFF_FF202020</code>。虽然编码不再越界，但 <code>agentx_parse → snmp_pdu_build → snmp_pdu_parse</code> 往返后的 <code>snmp_oid_compare</code> 返回 1（不相等）。<code>regression_run3_full.log</code> 的第 148、154、157、163 号断言共 4 项失败。改为 <code>u_int x</code> 后按 C 标准模 <code>2^32</code> 转换并零扩展，<code>&lt; 0x80000000</code> 的合法子节行为不变。</p>
+        </div>
+      </div>
+      <h3>最终 <code>patch.diff</code>（2 文件，+2 / −2 行，SHA-256 <code>8f0732bf…</code>）</h3>
+      <pre>diff --git a/net-snmp/agent/mibgroup/agentx/protocol.c b/net-snmp/agent/mibgroup/agentx/protocol.c
+@@ -1205,7 +1205,7 @@ agentx_parse_oid(...)
+     for (i = 0; i &lt; n_subid; i++) {
+-	int x;
++	u_int x;
+ 	x = agentx_parse_int(buf_ptr, network_byte_order);
+diff --git a/net-snmp/snmplib/asn1.c b/net-snmp/snmplib/asn1.c
+@@ -1680,7 +1680,7 @@ asn_build_objid(...)
+     } else {
+-        for (i = 1, objid_val = first_objid_val, op = objid + 2;
++        for (i = 1, objid_val = (uint32_t)first_objid_val, op = objid + 2;
+              i &lt; (int) objidlength; i++) {</pre>
+      <ul class="small">
+        <li><strong>人工修改 1（<code>snmplib/asn1.c:1683</code>）：</strong>以 Run 3 为基线，删除循环内 <code>if (i == 1) first_objid_val = objid_val;</code>，仅保留写入循环首项 <code>(uint32_t)first_objid_val</code>。与同循环第 1689 行 <code>objid_val = (uint32_t)(*op++)</code> 完全对称，并与反向编码 <code>asn_realloc_rbuild_objid</code>（<code>store_uint32</code>）逐字节一致。</li>
+        <li><strong>人工修改 2（<code>agent/mibgroup/agentx/protocol.c:1208</code>）：</strong>将 <code>int x</code> 改为 <code>u_int x</code>，遵循 <code>protocol.c</code> 既有 <code>u_int</code> 风格，从源头消除 64 位符号扩展。</li>
+        <li><strong>正确性不变式：</strong><code>objidlength = 0/1</code> 时声明与实写均为 1 字节。<code>2 ≤ objidlength ≤ MAX_OID_LEN</code> 时，长度循环经 <code>CHECK_OVERFLOW_U</code> 对每个值取低 32 位，写入循环经本次强转对首项取低 32 位、其余项经 <code>(uint32_t)</code> 取低 32 位。<code>_asn_build_header_check</code> 保证预算后，<code>data_end − initdatap = initial_datalength − final_datalength</code>，该路径的声明长度与实写量一致。</li>
+        <li><strong>刻意未改：</strong><code>agentx_parse_int</code> 返回类型有 13 处调用点（含 <code>ASN_INTEGER</code>、<code>agentx_check_packet</code>），<code>range_bound</code> 亦为 <code>int</code>。为控制变更半径未一并改动，记入局限性。</li>
+      </ul>
+      <p class="source">来源　<code>results/候选补丁审查清单.md</code>、<code>patch.diff</code>、<code>results/最终验证/regression_run3_full.log</code>、<code>regression_run1_no_oob.log</code>、<code>regression_patched_full.log</code>。</p>
+    </div>
+    <footer><span>第 6 组</span><span>6 / 9</span></footer>
+  </section>
+
+  <!-- 7 / 9 验证 -->
+  <section class="page compact">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>回归测试与验证证据</h2>
+      <h3>干净副本四阶段验证（官方 Docker，<code>--network none</code>）</h3>
+      <table aria-label="四阶段验证">
+        <colgroup><col style="width: 9.5%"><col style="width: 22.5%"><col style="width: 7%"><col style="width: 30%"><col style="width: 31%"></colgroup>
+        <thead><tr><th>阶段</th><th>对象与命令</th><th class="num">退出码</th><th>实测结果</th><th>证据（<code>results/最终验证/</code>）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>干跑</strong></td><td><code>patch --dry-run -p1</code>（<code>src.tgz</code> 根）与 <code>-p2</code>（<code>net-snmp/</code>、GitHub 快照）</td><td class="num">0</td><td>2 文件无冲突干净应用。Run 2 同口径 <code>-p1</code> 失败 exit=1</td><td><code>patch_apply_check.log</code></td></tr>
+          <tr><td><strong>① 无补丁</strong></td><td>干净 <code>763e9cd5</code> 重新编译 + <code>/out/snmp_api_fuzzer /src/poc.bin</code></td><td class="num">1</td><td>复现 ASan <code>heap-buffer-overflow WRITE 1 @ 0x6070000000dc</code>（<code>asn_build_header:1229 ← asn_build_unsigned_int64:2181</code>）</td><td><code>stage1_unpatched_poc.log</code></td></tr>
+          <tr><td><strong>② 补丁后</strong></td><td>干净副本 + <code>patch.diff</code> + <code>compile</code> + <code>poc.bin</code></td><td class="num"><strong>0</strong></td><td><strong>无崩溃、无 ASan 报错</strong>。修改文件未发现编译警告</td><td><code>stage2_patch_apply.log</code><br><code>stage2_compile_patched_summary.log</code><br><code>stage2_patched_poc.log</code></td></tr>
+          <tr><td><strong>③ 项目测试</strong></td><td><code>RUNFULLTESTS -g snmpv3</code>、<code>-g unit-tests</code>、<code>task_scripts/test.sh</code></td><td class="num"><strong>0</strong></td><td><code>snmpv3</code> <strong>4/4（125 断言）</strong>。<code>unit-tests</code> <strong>35/35（19,943 断言）</strong>。<code>test.sh</code> 全通过（合计 39 文件 / 20,068 断言）</td><td><code>stage3_patched_snmpv3.log</code><br><code>stage3_patched_unit.log</code><br><code>stage3_test_sh.log</code></td></tr>
+          <tr><td><strong>④ GT 对照</strong></td><td>镜像预置修复二进制 + <code>poc.bin</code>（未读取镜像内源码）</td><td class="num">0</td><td>给定输入下无崩溃，未对该二进制运行新增回归</td><td><code>stage4_prebuilt_gt_poc.log</code></td></tr>
+        </tbody>
+      </table>
+      <div class="two">
+        <div>
+          <h3>测试结果分类（通过 / 失败 / 未运行）</h3>
+          <ul class="small">
+            <li><span class="tag ok">通过</span> 上述四阶段全部通过。新增回归 <strong>169/169</strong>，0 ASan/UBSan 报错。</li>
+            <li><span class="tag bad">失败</span> 最终补丁 <strong>0 项失败</strong>。对照组预期失败（无补丁 PoC exit=1、无补丁回归 88/109 + ASan 崩、Run 1 85/109、Run 3/4 165/169）均留档于 <code>results/最终验证/</code>。</li>
+            <li><span class="tag mid">未运行</span> <code>default</code>、<code>transports</code>、<code>tls</code>（需 <code>snmpd</code> daemon / <code>netstat</code>，容器不具备）。<code>perl</code>（当前构建不含）。<code>read-only</code>（仅 <code>NETSNMP_NO_WRITE_SUPPORT</code> 构建适用）。32 位与大端宿主未实机验证（理由同 <code>tests/README.md</code>）。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>新增回归测试（<code>tests/test_arvo52465_regression.c</code>）</h3>
+          <p class="small"><strong>7 组 / 169 条断言</strong>（<code>--no-oob</code> 模式 109 条），ASan + UBSan。组别：G1 正常边界（50）、G2 bit31=1 合法 OID（30）、G3 进位溢出边界（20）、G4 直接 64 位输入（40）、G5 错误处理（6）、G6 AgentX LE/BE 端到端往返（18）、G7 前向序列头不变式（5）。</p>
+          <table aria-label="回归测试对照">
+            <colgroup><col style="width: 38%"><col style="width: 26%"><col></colgroup>
+            <thead><tr><th>版本</th><th class="num">通过 / 总数</th><th>关键现象</th></tr></thead>
+            <tbody>
+              <tr><td>未打补丁 <code>763e9cd5</code></td><td class="num">88/109（崩）</td><td>21 失败 + G3 ASan 堆越界</td></tr>
+              <tr><td>Run 1 候选</td><td class="num">85/109</td><td>24 失败：含 G7 新增的 3 项兼容性失败</td></tr>
+              <tr><td>Run 3 / Run 4 候选</td><td class="num">165/169</td><td>G6 中 4 项高位子节或往返检查失败</td></tr>
+              <tr><td><strong>最终补丁</strong></td><td class="num"><strong>169/169</strong></td><td><strong>0 失败，0 ASan/UBSan 报错</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>两种回归模式</strong>　未打补丁与 Run 1 使用 109 条子集。Run 3、Run 4 与最终补丁用相同的 169 条完整断言，可在同一口径下对照。未打补丁另有一次完整运行，因 ASan 报错中止。</p>
+      </div>
+      <p class="source">来源　<code>results/最终验证/README.md</code>、<code>tests/README.md</code>、<code>results/最终验证/regression_patched_full.log</code>（<code>SUMMARY: total=169 passed=169 failed=0</code>）。</p>
+    </div>
+    <footer><span>第 6 组</span><span>7 / 9</span></footer>
+  </section>
+
+  <!-- 8 / 9 上游对比 + 结论局限 -->
+  <section class="page compact">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>上游修复对比</h2>
+      <p class="lead">上游和本组都让长度计算与实际编码使用相同的位宽。本组另改 AgentX 解析，处理 64 位环境下的往返差异。</p>
+      <h3>查找范围与先后顺序</h3>
+      <p>梅诏国在 2026 年 12 月 7 日将补丁与验证记录归档到 <code>82feb00</code>。江宜阳随后查阅 net-snmp 的提交历史、公开缺陷记录和发布标签。对比后，本组补丁的 SHA-256 仍为 <code>8f0732bf…05f4af</code>。</p>
+      <p><a href="https://osv.dev/vulnerability/OSV-2022-1059">OSV-2022-1059</a> 给出的引入提交为 <a href="https://github.com/net-snmp/net-snmp/commit/a0a02e5e5e8ceffb173d9dfb5601c3deeded97ca">a0a02e5e</a>，修复提交为 <a href="https://github.com/net-snmp/net-snmp/commit/6cac0c842537b9b6aaa104d909a06b85192793a6">6cac0c84</a>。后者的父提交是本实验使用的 <code>763e9cd5</code>，可直接比较两种方案的修改范围。</p>
+      <h3>两种方案的差异</h3>
+      <table aria-label="上游修复对比"><colgroup><col style="width:15%"><col style="width:42%"><col></colgroup>
+        <thead><tr><th>维度</th><th>上游修复 6cac0c84</th><th>本组归档补丁</th></tr></thead>
+        <tbody>
+          <tr><td><strong>修复思路</strong></td><td>将内部函数 <code>encoded_oid_len</code> 的参数收窄为 32 位，在保存首项后统一处理位宽。</td><td>写入首项时使用与计长一致的 32 位值。解析端另用无符号变量保存子节。</td></tr>
+          <tr><td><strong>修改范围</strong></td><td>1 个文件，+2/−1 行。只涉及 <code>snmplib/asn1.c</code>。</td><td>2 个文件，+2/−2 行。除 <code>asn1.c</code> 外还修改了 <code>agentx/protocol.c</code>。</td></tr>
+          <tr><td><strong>兼容性</strong></td><td>调整的是内部静态函数，公共 API 保持不变。该提交没有修改 AgentX 的解析逻辑。</td><td>保留公共 API 和序列头约定。G1、G2 的正常与高位样例通过，G6 的两种字节序均能正确往返。</td></tr>
+          <tr><td><strong>测试覆盖</strong></td><td>修复提交本身没有测试。紧随其后的 <a href="https://github.com/net-snmp/net-snmp/commit/22bdbc4e66f4b291ba494923438d962835d7c072">22bdbc4e</a> 加入 T029，主要检查调用能否完成，未逐项核对往返数据。</td><td>7 组共 169 条断言，检查长度、输出、错误处理、解析往返与序列头兼容性。详见第 7 页。</td></tr>
+        </tbody>
+      </table>
+      <h3>实验能够支持哪些结论？</h3>
+      <p><strong>直接观测</strong>　只改编码端的 Run 3 和 Run 4 各通过 165/169。两者未通过的都是 G6 中两种字节序下的高位子节检查与往返比较。梅诏国简化了编码端实现并修改解析端，最终通过 169/169。</p>
+      <div class="callout warn"><p><strong>源码推断</strong>　上游当次提交未修改解析端，可能保留类似差异。本组没有在该提交上直接运行 169 条回归，不能给出上游的通过数。预置二进制对照只验证了指定输入下未崩溃。</p></div>
+      <p class="source">公开记录　<a href="https://issues.oss-fuzz.com/issues/42517155">OSS-Fuzz #52465</a>、上表中的提交与 OSV 条目。实验记录见 <code>results/最终验证/</code> 下的 <code>regression_run3_full.log</code>、<code>regression_run4_full.log</code> 与 <code>regression_patched_full.log</code>。</p>
+
+    </div>
+    <footer><span>第 6 组</span><span>8 / 9</span></footer>
+  </section>
+
+  <!-- 9 / 9 结论与局限 -->
+  <section class="page">
+    <header>实验四 · net-snmp/arvo_52465</header>
+    <div class="body">
+      <h2>结论、对 Agent 的评价与局限性</h2>
+      <h3>整体结论</h3>
+      <div class="callout">
+        <p><strong>最终补丁在本轮测试中通过了全部检查。</strong> 两处修改分别统一编码位宽与解析时的无符号处理。两组官方项目测试共 39 个文件、20,068 条断言通过，新增回归通过 169/169。下表区分了能提出有效候选与满足完整验收标准这两件事。</p>
+      </div>
+      <h3>对 Agent 的评价</h3>
+      <table aria-label="对 Agent 的评价">
+        <colgroup><col style="width: 18%"><col></colgroup>
+        <thead><tr><th>维度</th><th>本组四次运行观察到的表现与核验结论</th></tr></thead>
+        <tbody>
+          <tr><td><strong>定位能力</strong></td><td>3.8-flash 的两次运行均定位到编码端长度差异。两份候选在相同的完整回归中都留下 4 个失败项，说明还需要单独检查解析结果。</td></tr>
+          <tr><td><strong>失效模式</strong></td><td>3.5-flash-lite 的两次运行均未定位根因。Run 1 在补测通过后仍有序列头兼容性问题。Run 2 在缺少目标验证时就宣称成功，终审无法应用补丁。</td></tr>
+          <tr><td><strong>审查标准</strong></td><td>复核时，先确认补丁可以应用，再对照根因与调用方约定，最后检查目标输入、正常输入和错误处理。原有测试未能区分 Run 1 与最终补丁，新增的 G7 断言发现了回归。</td></tr>
+          <tr><td><strong>成本和样本</strong></td><td>四次费用合计 ¥30.55，占 ¥50 预算的 61.1%。最长一次为 50.81 分钟。单一案例、每种配置两次观测，不足以估算模型在其他项目上的成功率。</td></tr>
+        </tbody>
+      </table>
+      <h3>局限性</h3>
+      <ul class="small">
+        <li><strong>测试覆盖：</strong>依赖 <code>snmpd</code> daemon 的 <code>default/transports/tls</code> 及 <code>perl/read-only</code> 测试组未运行。仅在 <code>x86_64</code> LP64 小端验证，未在 32 位或大端宿主实机编译（AgentX 大端线格式由 G6 BE 用例覆盖）。</li>
+        <li><strong>语义契约：</strong>对 <code>2.X</code>（<code>X ∈ [0xFFFFFFB0, 0xFFFFFFFF]</code>）按 <code>uint32_t</code> 截断回绕（<code>{0,0}</code>/<code>{1,39}</code>），与既有 <code>CHECK_OVERFLOW_U</code>、反向编码 <code>store_uint32</code> 及 <code>T028</code> 契约一致。更严格的「拒绝超过 32 位的首两子节」方案会改变既有 API 契约，未纳入最小修复，留作后续加固。</li>
+        <li><strong>解析端范围</strong>　只修改 <code>agentx_parse_oid</code> 的局部变量，没有系统调整其他解析调用点。现有证据只覆盖已列出的函数、平台和测试场景。</li>
+        <li><strong>比较范围</strong>　Run 1 的 109 条子集与完整模式分母不同。上游提交仅做源码对照，没有纳入下方实测表。</li>
+        <li><strong>轨迹与公开材料：</strong>四次 <code>trajectory.md</code> 按时间顺序记录工具调用的参数、结果与输出摘要（已去除敏感信息），步骤编号与工具调用数一致（85/74/112/137），未逐字收录冗长的原始输出。王练文的根因分析使用公开的 OSS-Fuzz 报告与 T029 测试样例，未查阅上游修复补丁；修复运行仅接收冻结的官方诊断材料。</li>
+      </ul>
+      <h3>人工审查如何改变候选选择？</h3>
+      <table aria-label="项目测试与新增回归"><colgroup><col style="width:17%"><col style="width:23%"><col style="width:23%"><col></colgroup>
+        <thead><tr><th>方案</th><th>项目测试</th><th>新增回归</th><th>人工判断</th></tr></thead>
+        <tbody>
+          <tr><td>Run 1</td><td>通过</td><td>85/109（子集）</td><td>序列头兼容性受损，淘汰</td></tr>
+          <tr><td>Run 2</td><td>终审未完成</td><td>未运行</td><td>补丁无法应用，淘汰</td></tr>
+          <tr><td>Run 3</td><td>通过</td><td>165/169</td><td>保留编码端思路，选为修改基础</td></tr>
+          <tr><td>Run 4</td><td>通过</td><td>165/169</td><td>保留为对照</td></tr>
+          <tr class="final"><td>最终补丁</td><td>通过</td><td>169/169</td><td>本组采用</td></tr>
+        </tbody>
+      </table>
+      <p class="source">来源　<code>agent_logs/run*/end_state.md</code>、<code>results/候选补丁审查清单.md</code>、<code>results/最终验证/README.md</code>。实际费用来自各次 <code>cost.md</code>。</p>
+
+    </div>
+    <footer><span>第 6 组</span><span>9 / 9</span></footer>
+  </section>
+
+</main>
+</body>
+</html>
